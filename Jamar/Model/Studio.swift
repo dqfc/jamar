@@ -162,7 +162,7 @@ enum Tool: String, CaseIterable {
         if !name.isEmpty { edit { $0.name = name } }
     }
 
-    private func saveNow() {
+    func saveNow() {
         saveAt = nil
         guard !songID.isEmpty else { return }
         store.save(project, songID) { [weak self] why in
@@ -275,7 +275,14 @@ enum Tool: String, CaseIterable {
         engineBehind = false
         if resend { resend = false; engine.update(Project(name: ""), sounds: live) }       // makes it look at everything again
         var p = project
-        if patternMode, let t = trackIndex, let pattern {
+        if let loop = trying {
+            let pattern = loop.pattern()
+            var t = Track(name: "", kind: .drums, color: 0, instrument: track?.kind == .drums ? track?.instrument : .kit)
+            t.clips = [Clip(start: 0, length: pattern.length, pattern: pattern.id)]
+            p = Project(name: "")
+            p.tempo = loop.tempo; p.patterns = [pattern]; p.tracks = [t]
+            p.loopOn = true; p.loopEnd = pattern.length
+        } else if patternMode, let t = trackIndex, let pattern {
             for i in p.tracks.indices { p.tracks[i].clips = []; p.tracks[i].solo = i == t }
             p.tracks[t].clips = [Clip(start: 0, length: pattern.length, pattern: pattern.id)]
             p.loopOn = true; p.loopStart = 0; p.loopEnd = pattern.length
@@ -284,8 +291,19 @@ enum Tool: String, CaseIterable {
         engine.update(p, sounds: live, playToEnd: !recording)
     }
 
+    // Listening to a drum loop before it is added.
+    private(set) var trying: DrumLoop?
+    func tryOut(_ loop: DrumLoop?) {
+        if playing { stop() }
+        if trying != nil { engine.stop() }
+        trying = loop
+        sendToEngine()
+        if loop != nil { host.start(); engine.play(from: 0) } else { seek(playedFrom) }
+    }
+
     func toggle() { playing ? stop() : play() }
     func play() {
+        if trying != nil { tryOut(nil) }
         host.start()
         if let failure = host.failure { message = "Sound could not be started. \(failure)"; return }
         sendToEngine()
