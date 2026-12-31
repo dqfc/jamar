@@ -242,6 +242,7 @@ enum Tool: String, CaseIterable {
         if trackIndex == nil { trackID = project.tracks.first?.id }
         if clip == nil { clipID = nearestClip() }
         chosen.formIntersection(pattern?.notes.map(\.id) ?? [])
+        if patternMode, pattern == nil { patternMode = false }
     }
 
     // --- selection ---

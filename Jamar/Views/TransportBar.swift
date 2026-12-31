@@ -29,7 +29,9 @@ struct TransportBar: View {
         .background(Color(hex: Theme.window))
     }
 
-    private var size: CGFloat { width < 380 ? 34 : width < 760 && width >= 600 ? 35 : 38 }
+    private var size: CGFloat { width < 420 ? 33 : width < 760 && width >= 600 ? 35 : 38 }
+
+    private var tight: Bool { width < 420 }
 
     private var menu: some View {
         Menu {
@@ -62,16 +64,16 @@ struct TransportBar: View {
     }
     private var display: some View {
         Button { sheet = .settings } label: {
-            HStack(spacing: 10) {
-                PositionText()
+            HStack(spacing: tight ? 7 : 10) {
+                PositionText(small: tight)
                 VStack(alignment: .leading, spacing: 0) {
                     Text(studio.project.tempo.formatted(.number.precision(.fractionLength(0...1)))).font(.system(size: 14, weight: .semibold)).monospacedDigit()
                     Text("BPM").font(.system(size: 9, weight: .semibold)).foregroundStyle(Color(hex: Theme.dim))
                 }
-                if width >= 380 { Image(systemName: studio.metronome ? "metronome.fill" : "metronome").font(.system(size: 14)).foregroundStyle(Color(hex: studio.metronome ? Theme.accent : Theme.dim)) }
+                if !tight { Image(systemName: studio.metronome ? "metronome.fill" : "metronome").font(.system(size: 14)).foregroundStyle(Color(hex: studio.metronome ? Theme.accent : Theme.dim)) }
             }
             .foregroundStyle(Color(hex: Theme.go))
-            .padding(.horizontal, 10).frame(height: size)
+            .padding(.horizontal, tight ? 8 : 10).frame(height: size)
             .background(Color(hex: 0x14181B), in: RoundedRectangle(cornerRadius: 7))
             .fixedSize()
         }
@@ -86,7 +88,7 @@ struct TransportBar: View {
                 Button { studio.patternMode = pattern } label: {
                     Text(pattern ? "PAT" : "SONG").font(.system(size: 11, weight: .bold))
                         .foregroundStyle(Color(hex: studio.patternMode == pattern ? Theme.line : Theme.dim))
-                        .frame(width: pattern ? 36 : 44, height: size)
+                        .frame(width: pattern ? (tight ? 32 : 36) : (tight ? 42 : 44), height: size)
                         .background(Color(hex: studio.patternMode == pattern ? Theme.accent : Theme.raised))
                 }
                 .buttonStyle(PressStyle())
@@ -107,12 +109,13 @@ struct TransportBar: View {
 
 struct PositionText: View {
     @Environment(Studio.self) private var studio
+    var small = false
     var body: some View {
         let p = max(0, studio.levels.position), bar = Double(studio.project.beatsPerBar)
         let waiting = studio.recording && studio.playing && studio.levels.position < 0
         Text(waiting ? "- \(Int((-studio.levels.position).rounded(.up)))" : "\(Int(p / bar) + 1).\(Int(p.truncatingRemainder(dividingBy: bar)) + 1).\(Int(p.truncatingRemainder(dividingBy: 1) * 4) + 1)")
-            .font(.system(size: 18, weight: .semibold)).monospacedDigit()
-            .frame(minWidth: 62, alignment: .leading)
+            .font(.system(size: small ? 16 : 18, weight: .semibold)).monospacedDigit()
+            .frame(minWidth: small ? 54 : 62, alignment: .leading)
     }
 }
 
