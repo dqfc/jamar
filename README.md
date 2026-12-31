@@ -2,7 +2,7 @@
 
 A music studio for iPhone and iPad. Songs are put together from clips on tracks, as in GarageBand; the notes are drawn in a piano roll and a step sequencer in the style of FL Studio.
 
-**[Download the development release](https://github.com/dqfc/jamar/releases/tag/development)** (iOS 18 or newer). `Jamar.ipa` is not signed, so install it with a sideloading tool such as AltStore, SideStore or Sideloadly.
+**[Download the development release](https://github.com/dqfc/jamar/releases/tag/development)** (iOS 18 or newer). Take `Jamar.tipa` for TrollStore, or `Jamar.ipa` for a sideloading tool that signs it, such as AltStore, SideStore or Sideloadly.
 
 ## What it does
 

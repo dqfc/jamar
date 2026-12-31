@@ -58,7 +58,7 @@ jobs:
             || { grep -E 'error:|fatal' build.log | sort -u | head -80; tail -30 build.log; exit 1; }
           grep -E '/Jamar/.*warning:' build.log | sort -u | head -40 || true
 
-      - name: Make the IPA
+      - name: Make the IPA and the TIPA
         run: |
           app=build/Build/Products/Release-iphoneos/Jamar.app
           ls -l "$app"
@@ -67,22 +67,29 @@ jobs:
           done
           mkdir Payload && cp -R "$app" Payload/
           zip -qr9 Jamar.ipa Payload
-          ls -lh Jamar.ipa
+          # TrollStore keeps the identity it finds in an app. Without one it makes up "TROLLTROLL.*",
+          # which does not match the app, and then iOS does not hand it any files.
+          codesign --force --sign - --entitlements Config/TrollStore.entitlements Payload/Jamar.app
+          codesign -d --entitlements - --xml Payload/Jamar.app 2> /dev/null | grep -q 'TROLLTROLL.io.github.dqfc.jamar' || { echo "::error::The TrollStore identity is missing"; exit 1; }
+          zip -qr9 Jamar.tipa Payload
+          ls -lh Jamar.ipa Jamar.tipa
 
       - name: Publish the development release
         run: |
           cat > notes.md <<EOF
           The newest version of Jamar, built automatically from ${GITHUB_SHA::7} on $(date -u '+%Y-%m-%d'), build $GITHUB_RUN_NUMBER.
 
-          **Jamar.ipa** is for iPhone and iPad with iOS 18 or newer. It is not signed, so install it with a sideloading tool such as AltStore, SideStore or Sideloadly.
+          For iPhone and iPad with iOS 18 or newer:
+          - **Jamar.tipa** is for TrollStore.
+          - **Jamar.ipa** is for sideloading tools that sign it for you, such as AltStore, SideStore or Sideloadly.
           EOF
           if gh release view development > /dev/null 2>&1; then
-            gh release upload development Jamar.ipa --clobber
+            gh release upload development Jamar.ipa Jamar.tipa --clobber
             gh release edit development --title 'Development release' --notes-file notes.md --prerelease
             # GitHub can refuse this for commits that change a workflow. The download matters more than the tag.
             gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/development" -f sha="$GITHUB_SHA" -F force=true > /dev/null || echo "::warning::The development tag still points to an older commit"
           else
-            gh release create development Jamar.ipa --target "$GITHUB_SHA" --title 'Development release' --notes-file notes.md --prerelease
+            gh release create development Jamar.ipa Jamar.tipa --target "$GITHUB_SHA" --title 'Development release' --notes-file notes.md --prerelease
           fi
 
       - name: Try it in the simulator
