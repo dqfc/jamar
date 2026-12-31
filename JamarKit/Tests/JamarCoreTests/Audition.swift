@@ -56,3 +56,25 @@ func stems() throws {
     }
     try JSONEncoder().encode(out).write(to: folder.appendingPathComponent("demo.json"))
 }
+
+// Writes every second key of every tuned sound as raw samples (32-bit float, 24 kHz, 0.8 s each), for tools/check_tuning.py:
+//   JAMAR_TUNING=/some/folder swift test --filter tuning
+@Test(.enabled(if: ProcessInfo.processInfo.environment["JAMAR_TUNING"] != nil))
+func tuning() async throws {
+    let folder = URL(fileURLWithPath: ProcessInfo.processInfo.environment["JAMAR_TUNING"]!)
+    try await withThrowingTaskGroup(of: Void.self) { group in
+        for sound in catalog.sounds where sound.drums != true {
+            group.addTask {
+                var out = Data()
+                for key in 24...96 {
+                    let e = Engine(sampleRate: 24000)
+                    e.update(song([Note(start: 0, length: 1.6, key: key)], instrument: catalog.instrument(sound.name)), sounds: TestSounds.shared)
+                    e.play(from: 0)
+                    render(e, 0.8).l.withUnsafeBytes { out.append(contentsOf: $0) }
+                }
+                try out.write(to: folder.appendingPathComponent(sound.name + ".f32"))
+            }
+        }
+        try await group.waitForAll()
+    }
+}

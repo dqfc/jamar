@@ -11,7 +11,7 @@
   {"name": "Big Stack", "category": "Leads", "by": "modularsamples", "pack": "Oberheim Xpander - Big Stack", "notes": [43, 50, 57, 64, 71, 78, 85], "seconds": 2.6, "loop": 0.3, "release": 0.15},
   {"name": "Simple Lead", "category": "Leads", "by": "modularsamples", "pack": "Yamaha CS-30L - Simple Lead", "notes": [43, 50, 57, 64, 71, 78, 85], "seconds": 2.2, "loop": 0.12, "release": 0.15},
   {"name": "Silly Lead", "category": "Leads", "by": "modularsamples", "pack": "Yamaha CS-30L - Silly Lead", "notes": [43, 50, 57, 64, 71, 78, 85], "seconds": 2.2, "loop": 0.12, "release": 0.15},
-  {"name": "Hardstyle Lead", "category": "Leads", "sounds": [{"id": 847300, "pitch": "A"}], "seconds": 2.6, "loop": 0, "release": 0.15, "review": true},
+  {"name": "Hardstyle Lead", "category": "Leads", "sounds": [{"id": 847300, "pitch": "B"}], "seconds": 2.6, "loop": 0, "release": 0.15, "review": true},
   {"name": "Big Room Lead", "category": "Leads", "sounds": [{"id": 847292, "pitch": "C"}], "seconds": 2.6, "loop": 0, "release": 0.15, "review": true},
   {"name": "Init Saw 8000", "category": "Leads", "sounds": [{"id": 275439, "pitch": "C"}], "seconds": 0.85, "loop": 0, "release": 0.15, "review": true},
   {"name": "Saw Bass", "category": "Bass", "by": "modularsamples", "pack": "Moog Minitaur - Saw Basic", "notes": [28, 36, 43, 50, 57], "seconds": 2.0, "loop": 0.12, "release": 0.1},
