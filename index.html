@@ -36,7 +36,9 @@ nav b{font-size:19px;margin-right:auto}
 header{padding-top:clamp(26px,4vw,52px);padding-bottom:clamp(22px,3vw,38px)}
 header .in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 48px;align-items:end}
 header p{margin-top:14px;max-width:56ch;font-size:19px}
-.dl p{font-size:15px;margin-top:10px;color:var(--dim)}
+.dl{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+@media(max-width:700px){.dl{align-items:stretch}}
+.dl p{font-size:15px;color:var(--dim)}
 
 /* the studio */
 .studio{display:grid;grid-template-columns:200px minmax(0,1fr);background:var(--line);border-block:1px solid var(--line)}
@@ -96,7 +98,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 26px;color:var(--dim)}footer a{co
 
 <header class="w"><div class="in">
   <div><h1>A music studio for iPhone and iPad</h1><p>Lay out a song from clips, draw the notes in a proper piano roll, and export it as an MP3. Press play to hear the app's demo song.</p></div>
-  <div class="dl"><a class="btn main" href="https://github.com/dqfc/jamar/releases/download/development/Jamar.ipa"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.200"><path d="M9 2v9M5 7.500l4 4 4-4M2.500 15.500h13"/></svg>Download Jamar.ipa</a><p id="build">Development build for iOS 18 or newer. It is unsigned, so it needs sideloading.</p></div>
+  <div class="dl"><a class="btn main" href="https://github.com/dqfc/jamar/releases/download/development/Jamar.ipa"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.200"><path d="M9 2v9M5 7.500l4 4 4-4M2.500 15.500h13"/></svg>Download Jamar.ipa</a><a class="btn" href="https://github.com/dqfc/jamar/releases/download/development/Jamar.tipa"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.200"><path d="M9 2v9M5 7.500l4 4 4-4M2.500 15.500h13"/></svg>Jamar.tipa for TrollStore</a><p id="build">Development build for iOS 18 or newer. Take the TIPA for TrollStore, or the IPA for AltStore and similar tools.</p></div>
 </div></header>
 
 <div class="studio">
@@ -129,8 +131,8 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 26px;color:var(--dim)}footer a{co
 <section class="w"><div class="in">
   <h2>Install it</h2>
   <ol>
-    <li><b>Download the IPA</b><span class="dim">It is rebuilt automatically whenever the app changes, and the link always gives you the newest build.</span></li>
-    <li><b>Open it in a sideloading tool</b><span class="dim">AltStore, SideStore and Sideloadly all sign it with your own Apple Account.</span></li>
+    <li><b>Download the TIPA or the IPA</b><span class="dim">It is rebuilt automatically whenever the app changes, and the link always gives you the newest build.</span></li>
+    <li><b>Open it in your installer</b><span class="dim">Jamar.tipa opens in TrollStore. Jamar.ipa is for AltStore, SideStore or Sideloadly, which sign it with your own Apple Account.</span></li>
     <li><b>Expect rough edges</b><span class="dim">This is an early development build. Export songs you care about as .jamar files.</span></li>
   </ol>
 </div></section>
@@ -219,6 +221,6 @@ function open(i){hush();const p=P[i],l=$('list');tiles.forEach((t,j)=>t.setAttri
 open(0);
 
 // --- which build it is ---
-fetch('https://api.github.com/repos/dqfc/jamar/releases/tags/development').then(r=>r.ok?r.json():null).then(r=>{const a=r&&r.assets.find(a=>a.name==='Jamar.ipa');if(a)$('build').textContent=`Development build from ${new Date(a.updated_at).toLocaleDateString('en',{day:'numeric',month:'long',year:'numeric'})}, ${Math.round(a.size/1e6)} MB, for iOS 18 or newer. It is unsigned, so it needs sideloading.`}).catch(()=>{});
+fetch('https://api.github.com/repos/dqfc/jamar/releases/tags/development').then(r=>r.ok?r.json():null).then(r=>{const a=r&&r.assets.find(a=>a.name==='Jamar.ipa');if(a)$('build').textContent=`Development build from ${new Date(a.updated_at).toLocaleDateString('en',{day:'numeric',month:'long',year:'numeric'})}, ${Math.round(a.size/1e6)} MB, for iOS 18 or newer. Take the TIPA for TrollStore, or the IPA for AltStore and similar tools.`}).catch(()=>{});
 }</script>
 </body></html>
