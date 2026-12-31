@@ -1,324 +1,4 @@
 {
- "Hardstyle Lead": [
-  {
-   "id": 847300,
-   "name": "Hardstyle Lead 1-A",
-   "by": "CAT-FOX_ALEX",
-   "seconds": 7.5,
-   "url": "https://cdn.freesound.org/previews/847/847300_17675683-hq.ogg",
-   "pitch": "A"
-  }
- ],
- "Big Room Lead": [
-  {
-   "id": 847292,
-   "name": "BigRoom Lead 1-C low",
-   "by": "CAT-FOX_ALEX",
-   "seconds": 15.0,
-   "url": "https://cdn.freesound.org/previews/847/847292_17675683-hq.ogg",
-   "pitch": "C"
-  }
- ],
- "Init Saw 8000": [
-  {
-   "id": 275439,
-   "name": "Roland JP-8000 Initialized Synth Wave - Key of C",
-   "by": "FadedShadows",
-   "seconds": 0.894762,
-   "url": "https://cdn.freesound.org/previews/275/275439_3090557-hq.ogg",
-   "pitch": "C"
-  }
- ],
- "Dubstep Growl": [
-  {
-   "id": 859566,
-   "name": "Dubstep Growl 3-One-shot-#F",
-   "by": "CAT-FOX_ALEX",
-   "seconds": 2.7366,
-   "url": "https://cdn.freesound.org/previews/859/859566_17675683-hq.ogg",
-   "pitch": "F#"
-  }
- ],
- "Future Bounce Bass": [
-  {
-   "id": 876212,
-   "name": "Bass-Future Bounce Bass 2_F",
-   "by": "CAT-FOX_ALEX",
-   "seconds": 0.784943,
-   "url": "https://cdn.freesound.org/previews/876/876212_17675683-hq.ogg",
-   "pitch": "F"
-  }
- ],
- "Wobble Bass": [
-  {
-   "id": 887886,
-   "name": "Wobble Bass One-shot 1_A",
-   "by": "CAT-FOX_ALEX",
-   "seconds": 0.737,
-   "url": "https://cdn.freesound.org/previews/887/887886_17675683-hq.ogg",
-   "pitch": "A"
-  }
- ],
- "Long 808": [
-  {
-   "id": 859626,
-   "name": "808 One-shot 2-C",
-   "by": "CAT-FOX_ALEX",
-   "seconds": 6.47501,
-   "url": "https://cdn.freesound.org/previews/859/859626_17675683-hq.ogg",
-   "pitch": "C"
-  }
- ],
- "Synthwave Bass": [
-  {
-   "id": 829815,
-   "name": "Bass-Synthwave Bass 1 G Key",
-   "by": "CAT-FOX_ALEX",
-   "seconds": 4.8,
-   "url": "https://cdn.freesound.org/previews/829/829815_17675683-hq.ogg",
-   "pitch": "G"
-  }
- ],
- "EDM Pluck": [
-  {
-   "id": 845410,
-   "name": "EDM Pluck 1 One-shot F Key-Dry&Wet",
-   "by": "CAT-FOX_ALEX",
-   "seconds": 5.4107,
-   "url": "https://cdn.freesound.org/previews/845/845410_17675683-hq.ogg",
-   "pitch": "F"
-  }
- ],
- "Phonk Cowbell": [
-  {
-   "id": 849607,
-   "name": "Phonk Cowbell 1 A",
-   "by": "CAT-FOX_ALEX",
-   "seconds": 3.32143,
-   "url": "https://cdn.freesound.org/previews/849/849607_17675683-hq.ogg",
-   "pitch": "A"
-  }
- ],
- "808 Kit": [
-  {
-   "id": 519306,
-   "name": "TR08_Kd01.WAV",
-   "by": "Karman_Lyne",
-   "seconds": 1.36465,
-   "url": "https://cdn.freesound.org/previews/519/519306_1478679-hq.ogg",
-   "key": 36,
-   "label": "Kick"
-  },
-  {
-   "id": 520172,
-   "name": "TR08_RimShot01.WAV",
-   "by": "Karman_Lyne",
-   "seconds": 0.135578,
-   "url": "https://cdn.freesound.org/previews/520/520172_1478679-hq.ogg",
-   "key": 37,
-   "label": "Rimshot"
-  },
-  {
-   "id": 520171,
-   "name": "TR08_Snr01.WAV",
-   "by": "Karman_Lyne",
-   "seconds": 0.25551,
-   "url": "https://cdn.freesound.org/previews/520/520171_1478679-hq.ogg",
-   "key": 38,
-   "label": "Snare"
-  },
-  {
-   "id": 519305,
-   "name": "TR08_Clap01.WAV",
-   "by": "Karman_Lyne",
-   "seconds": 2.01036,
-   "url": "https://cdn.freesound.org/previews/519/519305_1478679-hq.ogg",
-   "key": 39,
-   "label": "Clap"
-  },
-  {
-   "id": 520169,
-   "name": "TR08_LTom01.WAV",
-   "by": "Karman_Lyne",
-   "seconds": 0.58966,
-   "url": "https://cdn.freesound.org/previews/520/520169_1478679-hq.ogg",
-   "key": 41,
-   "label": "Low Tom"
-  },
-  {
-   "id": 519308,
-   "name": "TR08_HhClosed01.WAV",
-   "by": "Karman_Lyne",
-   "seconds": 0.151474,
-   "url": "https://cdn.freesound.org/previews/519/519308_1478679-hq.ogg",
-   "key": 42,
-   "label": "Closed Hat"
-  },
-  {
-   "id": 520174,
-   "name": "TR08_MTom01.WAV",
-   "by": "Karman_Lyne",
-   "seconds": 0.85805,
-   "url": "https://cdn.freesound.org/previews/520/520174_1478679-hq.ogg",
-   "key": 45,
-   "label": "Mid Tom"
-  },
-  {
-   "id": 519307,
-   "name": "TR08_HhOpen01.WAV",
-   "by": "Karman_Lyne",
-   "seconds": 0.68263,
-   "url": "https://cdn.freesound.org/previews/519/519307_1478679-hq.ogg",
-   "key": 46,
-   "label": "Open Hat"
-  },
-  {
-   "id": 520170,
-   "name": "TR08_HTom02.WAV",
-   "by": "Karman_Lyne",
-   "seconds": 0.686644,
-   "url": "https://cdn.freesound.org/previews/520/520170_1478679-hq.ogg",
-   "key": 48,
-   "label": "High Tom"
-  },
-  {
-   "id": 519302,
-   "name": "TR08_Cymbal01.WAV",
-   "by": "Karman_Lyne",
-   "seconds": 3.75853,
-   "url": "https://cdn.freesound.org/previews/519/519302_1478679-hq.ogg",
-   "key": 49,
-   "label": "Cymbal"
-  },
-  {
-   "id": 519303,
-   "name": "TR08_CowBell01.WAV",
-   "by": "Karman_Lyne",
-   "seconds": 1.90512,
-   "url": "https://cdn.freesound.org/previews/519/519303_1478679-hq.ogg",
-   "key": 56,
-   "label": "Cowbell"
-  },
-  {
-   "id": 519309,
-   "name": "TR08_HConga01.WAV",
-   "by": "Karman_Lyne",
-   "seconds": 0.319705,
-   "url": "https://cdn.freesound.org/previews/519/519309_1478679-hq.ogg",
-   "key": 62,
-   "label": "High Conga"
-  },
-  {
-   "id": 520167,
-   "name": "TR08_MConga01.WAV",
-   "by": "Karman_Lyne",
-   "seconds": 0.347823,
-   "url": "https://cdn.freesound.org/previews/520/520167_1478679-hq.ogg",
-   "key": 63,
-   "label": "Mid Conga"
-  },
-  {
-   "id": 519310,
-   "name": "TR08_LConga02.WAV",
-   "by": "Karman_Lyne",
-   "seconds": 0.576508,
-   "url": "https://cdn.freesound.org/previews/519/519310_1478679-hq.ogg",
-   "key": 64,
-   "label": "Low Conga"
-  },
-  {
-   "id": 520173,
-   "name": "TR08_Maracas01.WAV",
-   "by": "Karman_Lyne",
-   "seconds": 0.106417,
-   "url": "https://cdn.freesound.org/previews/520/520173_1478679-hq.ogg",
-   "key": 70,
-   "label": "Maracas"
-  },
-  {
-   "id": 519304,
-   "name": "TR08_Clave01.WAV",
-   "by": "Karman_Lyne",
-   "seconds": 0.0366667,
-   "url": "https://cdn.freesound.org/previews/519/519304_1478679-hq.ogg",
-   "key": 75,
-   "label": "Clave"
-  }
- ],
- "Club Kit": [
-  {
-   "id": 864641,
-   "name": "909 Kick 1",
-   "by": "CAT-FOX_ALEX",
-   "seconds": 0.312494,
-   "url": "https://cdn.freesound.org/previews/864/864641_17675683-hq.ogg",
-   "key": 36,
-   "label": "Kick"
-  },
-  {
-   "id": 836735,
-   "name": "Classic Crispy Kick 1-C",
-   "by": "CAT-FOX_ALEX",
-   "seconds": 0.3,
-   "url": "https://cdn.freesound.org/previews/836/836735_17675683-hq.ogg",
-   "key": 35,
-   "label": "Punch Kick"
-  },
-  {
-   "id": 176350,
-   "name": "909 Sn 02b dry.wav",
-   "by": "sakebeats",
-   "seconds": 0.348844,
-   "url": "https://cdn.freesound.org/previews/176/176350_522346-hq.ogg",
-   "key": 38,
-   "label": "Snare"
-  },
-  {
-   "id": 273770,
-   "name": "clap1.wav",
-   "by": "soneproject",
-   "seconds": 0.937506,
-   "url": "https://cdn.freesound.org/previews/273/273770_2127539-hq.ogg",
-   "key": 39,
-   "label": "Clap"
-  },
-  {
-   "id": 252755,
-   "name": "CRDN_UpgrSn_011.wav",
-   "by": "choomaque-crispydinner",
-   "seconds": 0.6,
-   "url": "https://cdn.freesound.org/previews/252/252755_1939565-hq.ogg",
-   "key": 40,
-   "label": "Snare 2"
-  },
-  {
-   "id": 542797,
-   "name": "Hihat 3.wav",
-   "by": "Rippleys_Circus",
-   "seconds": 0.119909,
-   "url": "https://cdn.freesound.org/previews/542/542797_6414380-hq.ogg",
-   "key": 42,
-   "label": "Closed Hat"
-  },
-  {
-   "id": 542802,
-   "name": "Hihat 8.wav",
-   "by": "Rippleys_Circus",
-   "seconds": 0.0912245,
-   "url": "https://cdn.freesound.org/previews/542/542802_6414380-hq.ogg",
-   "key": 44,
-   "label": "Short Hat"
-  },
-  {
-   "id": 542796,
-   "name": "Hihat 2.wav",
-   "by": "Rippleys_Circus",
-   "seconds": 0.977347,
-   "url": "https://cdn.freesound.org/previews/542/542796_6414380-hq.ogg",
-   "key": 46,
-   "label": "Open Hat"
-  }
- ],
  "Resonant Square Lead": [
   {
    "id": 310983,
@@ -991,6 +671,36 @@
    "note": 85
   }
  ],
+ "Hardstyle Lead": [
+  {
+   "id": 847300,
+   "name": "Hardstyle Lead 1-A",
+   "by": "CAT-FOX_ALEX",
+   "seconds": 7.5,
+   "url": "https://cdn.freesound.org/previews/847/847300_17675683-hq.ogg",
+   "pitch": "A"
+  }
+ ],
+ "Big Room Lead": [
+  {
+   "id": 847292,
+   "name": "BigRoom Lead 1-C low",
+   "by": "CAT-FOX_ALEX",
+   "seconds": 15.0,
+   "url": "https://cdn.freesound.org/previews/847/847292_17675683-hq.ogg",
+   "pitch": "C"
+  }
+ ],
+ "Init Saw 8000": [
+  {
+   "id": 275439,
+   "name": "Roland JP-8000 Initialized Synth Wave - Key of C",
+   "by": "FadedShadows",
+   "seconds": 0.894762,
+   "url": "https://cdn.freesound.org/previews/275/275439_3090557-hq.ogg",
+   "pitch": "C"
+  }
+ ],
  "Saw Bass": [
   {
    "id": 299876,
@@ -1297,6 +1007,56 @@
    "note": 57
   }
  ],
+ "Dubstep Growl": [
+  {
+   "id": 859566,
+   "name": "Dubstep Growl 3-One-shot-#F",
+   "by": "CAT-FOX_ALEX",
+   "seconds": 2.7366,
+   "url": "https://cdn.freesound.org/previews/859/859566_17675683-hq.ogg",
+   "pitch": "F#"
+  }
+ ],
+ "Future Bounce Bass": [
+  {
+   "id": 876212,
+   "name": "Bass-Future Bounce Bass 2_F",
+   "by": "CAT-FOX_ALEX",
+   "seconds": 0.784943,
+   "url": "https://cdn.freesound.org/previews/876/876212_17675683-hq.ogg",
+   "pitch": "F"
+  }
+ ],
+ "Wobble Bass": [
+  {
+   "id": 887886,
+   "name": "Wobble Bass One-shot 1_A",
+   "by": "CAT-FOX_ALEX",
+   "seconds": 0.737,
+   "url": "https://cdn.freesound.org/previews/887/887886_17675683-hq.ogg",
+   "pitch": "A"
+  }
+ ],
+ "Long 808": [
+  {
+   "id": 859626,
+   "name": "808 One-shot 2-C",
+   "by": "CAT-FOX_ALEX",
+   "seconds": 6.47501,
+   "url": "https://cdn.freesound.org/previews/859/859626_17675683-hq.ogg",
+   "pitch": "C"
+  }
+ ],
+ "Synthwave Bass": [
+  {
+   "id": 829815,
+   "name": "Bass-Synthwave Bass 1 G Key",
+   "by": "CAT-FOX_ALEX",
+   "seconds": 4.8,
+   "url": "https://cdn.freesound.org/previews/829/829815_17675683-hq.ogg",
+   "pitch": "G"
+  }
+ ],
  "Rich Pluck": [
   {
    "id": 302804,
@@ -1545,6 +1305,26 @@
    "seconds": 10.1925,
    "url": "https://cdn.freesound.org/previews/306/306213_2050105-hq.ogg",
    "note": 81
+  }
+ ],
+ "EDM Pluck": [
+  {
+   "id": 845410,
+   "name": "EDM Pluck 1 One-shot F Key-Dry&Wet",
+   "by": "CAT-FOX_ALEX",
+   "seconds": 5.4107,
+   "url": "https://cdn.freesound.org/previews/845/845410_17675683-hq.ogg",
+   "pitch": "F"
+  }
+ ],
+ "Phonk Cowbell": [
+  {
+   "id": 849607,
+   "name": "Phonk Cowbell 1 A",
+   "by": "CAT-FOX_ALEX",
+   "seconds": 3.32143,
+   "url": "https://cdn.freesound.org/previews/849/849607_17675683-hq.ogg",
+   "pitch": "A"
   }
  ],
  "Open Pad": [
@@ -2027,6 +1807,356 @@
    "seconds": 10.2623,
    "url": "https://cdn.freesound.org/previews/300/300341_2050105-hq.ogg",
    "note": 80
+  }
+ ],
+ "808 Kit": [
+  {
+   "id": 519306,
+   "name": "TR08_Kd01.WAV",
+   "by": "Karman_Lyne",
+   "seconds": 1.36465,
+   "url": "https://cdn.freesound.org/previews/519/519306_1478679-hq.ogg",
+   "key": 36,
+   "label": "Kick"
+  },
+  {
+   "id": 520172,
+   "name": "TR08_RimShot01.WAV",
+   "by": "Karman_Lyne",
+   "seconds": 0.135578,
+   "url": "https://cdn.freesound.org/previews/520/520172_1478679-hq.ogg",
+   "key": 37,
+   "label": "Rimshot"
+  },
+  {
+   "id": 520171,
+   "name": "TR08_Snr01.WAV",
+   "by": "Karman_Lyne",
+   "seconds": 0.25551,
+   "url": "https://cdn.freesound.org/previews/520/520171_1478679-hq.ogg",
+   "key": 38,
+   "label": "Snare"
+  },
+  {
+   "id": 519305,
+   "name": "TR08_Clap01.WAV",
+   "by": "Karman_Lyne",
+   "seconds": 2.01036,
+   "url": "https://cdn.freesound.org/previews/519/519305_1478679-hq.ogg",
+   "key": 39,
+   "label": "Clap"
+  },
+  {
+   "id": 520169,
+   "name": "TR08_LTom01.WAV",
+   "by": "Karman_Lyne",
+   "seconds": 0.58966,
+   "url": "https://cdn.freesound.org/previews/520/520169_1478679-hq.ogg",
+   "key": 41,
+   "label": "Low Tom"
+  },
+  {
+   "id": 519308,
+   "name": "TR08_HhClosed01.WAV",
+   "by": "Karman_Lyne",
+   "seconds": 0.151474,
+   "url": "https://cdn.freesound.org/previews/519/519308_1478679-hq.ogg",
+   "key": 42,
+   "label": "Closed Hat"
+  },
+  {
+   "id": 520174,
+   "name": "TR08_MTom01.WAV",
+   "by": "Karman_Lyne",
+   "seconds": 0.85805,
+   "url": "https://cdn.freesound.org/previews/520/520174_1478679-hq.ogg",
+   "key": 45,
+   "label": "Mid Tom"
+  },
+  {
+   "id": 519307,
+   "name": "TR08_HhOpen01.WAV",
+   "by": "Karman_Lyne",
+   "seconds": 0.68263,
+   "url": "https://cdn.freesound.org/previews/519/519307_1478679-hq.ogg",
+   "key": 46,
+   "label": "Open Hat"
+  },
+  {
+   "id": 520170,
+   "name": "TR08_HTom02.WAV",
+   "by": "Karman_Lyne",
+   "seconds": 0.686644,
+   "url": "https://cdn.freesound.org/previews/520/520170_1478679-hq.ogg",
+   "key": 48,
+   "label": "High Tom"
+  },
+  {
+   "id": 519302,
+   "name": "TR08_Cymbal01.WAV",
+   "by": "Karman_Lyne",
+   "seconds": 3.75853,
+   "url": "https://cdn.freesound.org/previews/519/519302_1478679-hq.ogg",
+   "key": 49,
+   "label": "Cymbal"
+  },
+  {
+   "id": 519303,
+   "name": "TR08_CowBell01.WAV",
+   "by": "Karman_Lyne",
+   "seconds": 1.90512,
+   "url": "https://cdn.freesound.org/previews/519/519303_1478679-hq.ogg",
+   "key": 56,
+   "label": "Cowbell"
+  },
+  {
+   "id": 519309,
+   "name": "TR08_HConga01.WAV",
+   "by": "Karman_Lyne",
+   "seconds": 0.319705,
+   "url": "https://cdn.freesound.org/previews/519/519309_1478679-hq.ogg",
+   "key": 62,
+   "label": "High Conga"
+  },
+  {
+   "id": 520167,
+   "name": "TR08_MConga01.WAV",
+   "by": "Karman_Lyne",
+   "seconds": 0.347823,
+   "url": "https://cdn.freesound.org/previews/520/520167_1478679-hq.ogg",
+   "key": 63,
+   "label": "Mid Conga"
+  },
+  {
+   "id": 519310,
+   "name": "TR08_LConga02.WAV",
+   "by": "Karman_Lyne",
+   "seconds": 0.576508,
+   "url": "https://cdn.freesound.org/previews/519/519310_1478679-hq.ogg",
+   "key": 64,
+   "label": "Low Conga"
+  },
+  {
+   "id": 520173,
+   "name": "TR08_Maracas01.WAV",
+   "by": "Karman_Lyne",
+   "seconds": 0.106417,
+   "url": "https://cdn.freesound.org/previews/520/520173_1478679-hq.ogg",
+   "key": 70,
+   "label": "Maracas"
+  },
+  {
+   "id": 519304,
+   "name": "TR08_Clave01.WAV",
+   "by": "Karman_Lyne",
+   "seconds": 0.0366667,
+   "url": "https://cdn.freesound.org/previews/519/519304_1478679-hq.ogg",
+   "key": 75,
+   "label": "Clave"
+  }
+ ],
+ "Club Kit": [
+  {
+   "id": 864641,
+   "name": "909 Kick 1",
+   "by": "CAT-FOX_ALEX",
+   "seconds": 0.312494,
+   "url": "https://cdn.freesound.org/previews/864/864641_17675683-hq.ogg",
+   "key": 36,
+   "label": "Kick"
+  },
+  {
+   "id": 836735,
+   "name": "Classic Crispy Kick 1-C",
+   "by": "CAT-FOX_ALEX",
+   "seconds": 0.3,
+   "url": "https://cdn.freesound.org/previews/836/836735_17675683-hq.ogg",
+   "key": 35,
+   "label": "Punch Kick"
+  },
+  {
+   "id": 176350,
+   "name": "909 Sn 02b dry.wav",
+   "by": "sakebeats",
+   "seconds": 0.348844,
+   "url": "https://cdn.freesound.org/previews/176/176350_522346-hq.ogg",
+   "key": 38,
+   "label": "Snare"
+  },
+  {
+   "id": 273770,
+   "name": "clap1.wav",
+   "by": "soneproject",
+   "seconds": 0.937506,
+   "url": "https://cdn.freesound.org/previews/273/273770_2127539-hq.ogg",
+   "key": 39,
+   "label": "Clap"
+  },
+  {
+   "id": 252755,
+   "name": "CRDN_UpgrSn_011.wav",
+   "by": "choomaque-crispydinner",
+   "seconds": 0.6,
+   "url": "https://cdn.freesound.org/previews/252/252755_1939565-hq.ogg",
+   "key": 40,
+   "label": "Snare 2"
+  },
+  {
+   "id": 542797,
+   "name": "Hihat 3.wav",
+   "by": "Rippleys_Circus",
+   "seconds": 0.119909,
+   "url": "https://cdn.freesound.org/previews/542/542797_6414380-hq.ogg",
+   "key": 42,
+   "label": "Closed Hat"
+  },
+  {
+   "id": 542802,
+   "name": "Hihat 8.wav",
+   "by": "Rippleys_Circus",
+   "seconds": 0.0912245,
+   "url": "https://cdn.freesound.org/previews/542/542802_6414380-hq.ogg",
+   "key": 44,
+   "label": "Short Hat"
+  },
+  {
+   "id": 542796,
+   "name": "Hihat 2.wav",
+   "by": "Rippleys_Circus",
+   "seconds": 0.977347,
+   "url": "https://cdn.freesound.org/previews/542/542796_6414380-hq.ogg",
+   "key": 46,
+   "label": "Open Hat"
+  }
+ ],
+ "Hardstyle Kick": [
+  {
+   "id": 275658,
+   "name": "ProfessionalHardstyleKick C.wav",
+   "by": "SchwartzerKrieger",
+   "seconds": 0.816667,
+   "url": "https://cdn.freesound.org/previews/275/275658_3507829-hq.ogg",
+   "tuned": 35.92
+  }
+ ],
+ "Rawstyle Kick": [
+  {
+   "id": 353427,
+   "name": "SmileyBeat_RSKick_G_02.wav",
+   "by": "smileybeat",
+   "seconds": 1.60417,
+   "url": "https://cdn.freesound.org/previews/353/353427_4381507-hq.ogg",
+   "tuned": 32.0
+  }
+ ],
+ "Zaag Kick": [
+  {
+   "id": 886259,
+   "name": "Zaag Kick 23-160bpm",
+   "by": "CAT-FOX_ALEX",
+   "seconds": 0.375,
+   "url": "https://cdn.freesound.org/previews/886/886259_17675683-hq.ogg",
+   "tuned": 28.6
+  }
+ ],
+ "Rubber Duck Kick": [
+  {
+   "id": 846605,
+   "name": "Rubber Duck Kick-160bpm",
+   "by": "CAT-FOX_ALEX",
+   "seconds": 0.379751,
+   "url": "https://cdn.freesound.org/previews/846/846605_17675683-hq.ogg",
+   "tuned": 28.0
+  }
+ ],
+ "Gabber Kick": [
+  {
+   "id": 848584,
+   "name": "Gabber Kick 2",
+   "by": "CAT-FOX_ALEX",
+   "seconds": 0.437506,
+   "url": "https://cdn.freesound.org/previews/848/848584_17675683-hq.ogg",
+   "tuned": 32.85
+  }
+ ],
+ "Hardstyle Kit": [
+  {
+   "id": 353427,
+   "name": "SmileyBeat_RSKick_G_02.wav",
+   "by": "smileybeat",
+   "seconds": 1.60417,
+   "url": "https://cdn.freesound.org/previews/353/353427_4381507-hq.ogg",
+   "key": 36,
+   "label": "Kick"
+  },
+  {
+   "id": 886259,
+   "name": "Zaag Kick 23-160bpm",
+   "by": "CAT-FOX_ALEX",
+   "seconds": 0.375,
+   "url": "https://cdn.freesound.org/previews/886/886259_17675683-hq.ogg",
+   "key": 35,
+   "label": "Zaag Kick"
+  },
+  {
+   "id": 176350,
+   "name": "909 Sn 02b dry.wav",
+   "by": "sakebeats",
+   "seconds": 0.348844,
+   "url": "https://cdn.freesound.org/previews/176/176350_522346-hq.ogg",
+   "key": 38,
+   "label": "Snare",
+   "gain": 0.5
+  },
+  {
+   "id": 273770,
+   "name": "clap1.wav",
+   "by": "soneproject",
+   "seconds": 0.937506,
+   "url": "https://cdn.freesound.org/previews/273/273770_2127539-hq.ogg",
+   "key": 39,
+   "label": "Clap",
+   "gain": 0.5
+  },
+  {
+   "id": 252755,
+   "name": "CRDN_UpgrSn_011.wav",
+   "by": "choomaque-crispydinner",
+   "seconds": 0.6,
+   "url": "https://cdn.freesound.org/previews/252/252755_1939565-hq.ogg",
+   "key": 40,
+   "label": "Snare 2",
+   "gain": 0.5
+  },
+  {
+   "id": 542797,
+   "name": "Hihat 3.wav",
+   "by": "Rippleys_Circus",
+   "seconds": 0.119909,
+   "url": "https://cdn.freesound.org/previews/542/542797_6414380-hq.ogg",
+   "key": 42,
+   "label": "Closed Hat",
+   "gain": 0.5
+  },
+  {
+   "id": 542802,
+   "name": "Hihat 8.wav",
+   "by": "Rippleys_Circus",
+   "seconds": 0.0912245,
+   "url": "https://cdn.freesound.org/previews/542/542802_6414380-hq.ogg",
+   "key": 44,
+   "label": "Short Hat",
+   "gain": 0.5
+  },
+  {
+   "id": 542796,
+   "name": "Hihat 2.wav",
+   "by": "Rippleys_Circus",
+   "seconds": 0.977347,
+   "url": "https://cdn.freesound.org/previews/542/542796_6414380-hq.ogg",
+   "key": 46,
+   "label": "Open Hat",
+   "gain": 0.5
   }
  ]
 }

@@ -22,7 +22,7 @@ enum Plugins {
         kits.insert(Plugin.Group(name: "Drum Machines", presets: catalog.sounds.filter { $0.drums == true }.map(ref)), at: 0)
 
         var out = [
-            Plugin(id: "synths", name: "Jamar Synths", about: "Leads, basses, plucks and pads", icon: "waveform.path", color: 0xFF9A3C, groups: synths),
+            Plugin(id: "synths", name: "Jamar Synths", about: "Leads, basses, kicks, plucks and pads", icon: "waveform.path", color: 0xFF9A3C, groups: synths),
             Plugin(id: "drums", name: "Drum Kits", about: "Machines and acoustic kits", icon: "circle.grid.3x3.fill", color: 0xF2E063, groups: kits),
             Plugin(id: "gs", name: "GeneralUser GS", about: "Every instrument of an orchestra and a band", icon: "pianokeys", color: 0x6CC7F5, groups: general),
         ]

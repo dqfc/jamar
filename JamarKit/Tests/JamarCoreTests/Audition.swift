@@ -17,8 +17,12 @@ func audition() async throws {
                 switch sound.category {
                 case "Drums":
                     p = song([])
-                    p.patterns[0] = DrumLoop.all.first { $0.name == "Boom Bap" }!.pattern()
+                    p.patterns[0] = DrumLoop.all.first { $0.name == (sound.name == "Hardstyle Kit" ? "Hardstyle" : "Boom Bap") }!.pattern()
+                    if sound.name == "Hardstyle Kit" { p.tempo = 150 }
                     p.tracks[0].clips = [Clip(start: 0, length: 8, pattern: p.patterns[0].id)]
+                case "Kicks":
+                    p = song([55, 55, 55, 55, 51, 51, 58, 53].enumerated().map { Note(start: Double($0.offset), length: 0.25, key: $0.element, velocity: 120) }, length: 8)
+                    p.tempo = 150
                 case "Bass": p = song(notes(riff, -24), length: 8)
                 case "Pads", "Brass & FX": p = song(notes(chord, 0), length: 8)
                 default: p = song(notes(riff, 12), length: 8)

@@ -221,40 +221,85 @@
    ]
   },
   {
+   "name": "Hardstyle Kick",
+   "category": "Kicks",
+   "bank": 0,
+   "preset": 29,
+   "review": [
+    "pitched from a single recording"
+   ]
+  },
+  {
+   "name": "Rawstyle Kick",
+   "category": "Kicks",
+   "bank": 0,
+   "preset": 30,
+   "review": [
+    "pitched from a single recording"
+   ]
+  },
+  {
+   "name": "Zaag Kick",
+   "category": "Kicks",
+   "bank": 0,
+   "preset": 31,
+   "review": [
+    "pitched from a single recording"
+   ]
+  },
+  {
+   "name": "Rubber Duck Kick",
+   "category": "Kicks",
+   "bank": 0,
+   "preset": 32,
+   "review": [
+    "pitched from a single recording"
+   ]
+  },
+  {
+   "name": "Gabber Kick",
+   "category": "Kicks",
+   "bank": 0,
+   "preset": 33,
+   "review": [
+    "pitched from a single recording"
+   ]
+  },
+  {
    "name": "Rich Pluck",
    "category": "Plucks",
    "bank": 0,
-   "preset": 29
+   "preset": 34
   },
   {
    "name": "Pulse Pluck",
    "category": "Plucks",
    "bank": 0,
-   "preset": 30
+   "preset": 35
   },
   {
    "name": "Chicken Pluck",
    "category": "Plucks",
    "bank": 0,
-   "preset": 31
+   "preset": 36
   },
   {
    "name": "Rave Stab",
    "category": "Plucks",
    "bank": 0,
-   "preset": 32
+   "preset": 37
   },
   {
    "name": "DCO Piano",
    "category": "Plucks",
    "bank": 0,
-   "preset": 33
+   "preset": 38
   },
   {
    "name": "EDM Pluck",
    "category": "Plucks",
    "bank": 0,
-   "preset": 34,
+   "preset": 39,
    "review": [
     "pitched from a single recording"
    ]
@@ -263,7 +308,7 @@
    "name": "Phonk Cowbell",
    "category": "Plucks",
    "bank": 0,
-   "preset": 35,
+   "preset": 40,
    "review": [
     "pitched from a single recording"
    ]
@@ -272,19 +317,19 @@
    "name": "Open Pad",
    "category": "Pads",
    "bank": 0,
-   "preset": 36
+   "preset": 41
   },
   {
    "name": "Bored Pad",
    "category": "Pads",
    "bank": 0,
-   "preset": 37
+   "preset": 42
   },
   {
    "name": "Unison Pad",
    "category": "Pads",
    "bank": 0,
-   "preset": 38,
+   "preset": 43,
    "review": [
     "loop may be audible (0.49)"
    ]
@@ -293,37 +338,37 @@
    "name": "Dark Chorus Pad",
    "category": "Pads",
    "bank": 0,
-   "preset": 39
+   "preset": 44
   },
   {
    "name": "PWM Strings",
    "category": "Pads",
    "bank": 0,
-   "preset": 40
+   "preset": 45
   },
   {
    "name": "Noisy Pad",
    "category": "Pads",
    "bank": 0,
-   "preset": 41
+   "preset": 46
   },
   {
    "name": "Wobble Brass",
    "category": "Brass & FX",
    "bank": 0,
-   "preset": 42
+   "preset": 47
   },
   {
    "name": "Baby Brass",
    "category": "Brass & FX",
    "bank": 0,
-   "preset": 43
+   "preset": 48
   },
   {
    "name": "FM Drama",
    "category": "Brass & FX",
    "bank": 0,
-   "preset": 44,
+   "preset": 49,
    "review": [
     "loop may be audible (0.41)",
     "loop may be audible (0.48)",
@@ -344,6 +389,16 @@
    "category": "Drums",
    "bank": 128,
    "preset": 1,
+   "drums": true,
+   "review": [
+    "put together from different makers"
+   ]
+  },
+  {
+   "name": "Hardstyle Kit",
+   "category": "Drums",
+   "bank": 128,
+   "preset": 2,
    "drums": true,
    "review": [
     "put together from different makers"

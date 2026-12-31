@@ -173,8 +173,14 @@ def shape(job, sound, folder):
     if drums:
         x = trim(x, rate, job["seconds"], 0.15)
         x, rate = (convert(x, rate, 44100), 44100) if rate != 44100 else (x, rate)
-        return dict(x=x / np.abs(x).max() * 0.9, loop=None, root=sound["key"], cents=0, rate=rate, remarks=remarks)
+        return dict(x=x / np.abs(x).max() * sound.get("gain", 0.9), loop=None, root=sound["key"], cents=0, rate=rate, remarks=remarks)
     x = x - x.mean()
+    if job.get("oneshot"):
+        # A kick that can be played in tune. "tuned" is the note of its tail, measured by hand: distortion and the
+        # falling start fool pitch(). It is laid two octaves up, so that the keys around middle C play it.
+        x = convert(trim(x, rate, job["seconds"], 0.06), rate, 44100)
+        root = round(sound["tuned"])
+        return dict(x=x / np.abs(x).max() * 0.6, loop=None, root=root + 24, cents=(sound["tuned"] - root) * 100, rate=44100, remarks=remarks)
     x = trim(x, rate, job["seconds"], 0)
     heard = hear(x, rate) if len(x) > rate * 0.3 else None
     if "note" in sound:
@@ -228,12 +234,12 @@ def text(s, n=20):
 
 
 def soundfont(instruments):
-    """instruments: (name, bank, preset, release, drums, [sample dicts with low and high])"""
+    """instruments: (name, bank, preset, release, drums, oneshot, [sample dicts with low and high])"""
     smpl, shdr, inst, ibag, igen, phdr, pbag, pgen = b"", b"", b"", b"", b"", b"", b"", b""
     count, position, blocks = 0, 0, []
     bags = gens = 0
     signed = lambda v: struct.pack("<h", int(round(v)))
-    for i, (name, bank, preset, release, drums, samples) in enumerate(instruments):
+    for i, (name, bank, preset, release, drums, oneshot, samples) in enumerate(instruments):
         phdr += text(name) + struct.pack("<HHHIII", preset, bank, i, 0, 0, 0)
         pbag += struct.pack("<HH", i, 0)
         pgen += struct.pack("<HH", 41, i)
@@ -252,6 +258,8 @@ def soundfont(instruments):
                     (54, struct.pack("<H", 1 if s["loop"] else 0))]
             if drums and s["root"] in (42, 44, 46):
                 zone.append((57, struct.pack("<H", 1)))                      # a closed hi-hat stops an open one
+            if oneshot:
+                zone.append((57, struct.pack("<H", 1)))                      # a kick stops the one before it
             if drums:
                 zone.append((56, struct.pack("<H", 100)))
             zone.append((53, struct.pack("<H", count)))
@@ -296,7 +304,7 @@ def main(folder):
                 s["high"] = 127 if i == len(samples) - 1 else (s["root"] + samples[i + 1]["root"]) // 2
         bank = 128 if drums else 0
         preset, counts[bank] = counts[bank], counts[bank] + 1
-        instruments.append((job["name"], bank, preset, job["release"], drums, samples))
+        instruments.append((job["name"], bank, preset, job["release"], drums, bool(job.get("oneshot")), samples))
         entry = dict(name=job["name"], category=job["category"], bank=bank, preset=preset)
         if drums:
             entry["drums"] = True

@@ -425,7 +425,8 @@ enum Tool: String, CaseIterable {
         previewTrack = Engine.previewTrack
         engine.setInstrument(ref, on: previewTrack, sounds: live)
         let drums = ref.bank >= 120
-        for key in drums ? [36, 42] : [60, 64, 67] { engine.noteOn(key, velocity: 100, track: previewTrack); previews.append((key, Date().addingTimeInterval(0.7))) }
+        let kick = sounds.catalog.sounds.contains { $0.name == ref.name && $0.category == "Kicks" }
+        for key in drums ? [36, 42] : kick ? [55] : [60, 64, 67] { engine.noteOn(key, velocity: 100, track: previewTrack); previews.append((key, Date().addingTimeInterval(0.7))) }
     }
     private func stopPreviews() {
         for p in previews { engine.noteOff(p.key, track: previewTrack) }

@@ -9,7 +9,7 @@ A music studio for iPhone and iPad. Songs are put together from clips on tracks,
 - **Piano roll** with draw, paint, select, erase and slice tools, chords, scales, velocities, and the notes of the other tracks shining through. Tools for snapping, humanizing, chopping, strumming and legato.
 - **Step sequencer** for drums, with 21 ready-made loops from the Amen break to phonk. They are ordinary notes, so every loop can be changed.
 - **Pattern and song mode**: loop the open pattern alone, or play the whole song.
-- **Instruments as plugins**: Jamar Synths and Drum Kits (47 CC0 sounds), all of GeneralUser GS, and your own SoundFonts (`.sf2`, `.sf3`).
+- **Instruments as plugins**: Jamar Synths and Drum Kits (53 CC0 sounds), all of GeneralUser GS, and your own SoundFonts (`.sf2`, `.sf3`).
 - **Keyboard and drum pads** to play and record with, and audio tracks for the microphone or imported sound files.
 - **Mixer** with pan, mute, solo and seven effects per track: equalizer, filter, distortion, compressor, chorus, delay and reverb.
 - **Export** as MP3 (128 to 320 kbit/s) or WAV, and as a `.jamar` project with its recordings and SoundFonts inside. Imports MIDI files too.

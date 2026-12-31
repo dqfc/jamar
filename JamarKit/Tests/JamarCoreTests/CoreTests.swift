@@ -46,6 +46,21 @@ func song(_ notes: [Note], instrument: InstrumentRef = .piano, length: Double = 
 @Suite struct EngineTests {
     let sounds = TestSounds.shared
 
+    // A tuned kick rings out however short its note is, and the next one cuts it off instead of piling up.
+    @Test(arguments: catalog.sounds.filter { $0.category == "Kicks" }.map(\.name)) func kicks(_ name: String) {
+        func play(_ notes: [Note]) -> [Float] {
+            let e = Engine(sampleRate: 48000)
+            e.update(song(notes, instrument: catalog.instrument(name)), sounds: sounds)
+            e.play(from: 0)
+            return render(e, 1).l
+        }
+        let one = play([Note(start: 0, length: 0.05, key: 55)])
+        #expect(peak(one[9600..<14400]) > 0.1)                                  // 200 to 300 ms
+        let late = play([Note(start: 0.5, length: 0.05, key: 55)])
+        let both = play([Note(start: 0, length: 0.05, key: 55), Note(start: 0.5, length: 0.05, key: 55)])
+        #expect(peak(zip(both[14400..<24000], late[14400..<24000]).map { $0 - $1 }) < 0.02)
+    }
+
     @Test func notesStartOnTime() {
         let e = Engine(sampleRate: 48000)
         e.update(song([Note(start: 1, length: 0.5, key: 36)], instrument: .kit), sounds: sounds)
