@@ -3,7 +3,7 @@
 set -u
 app=$1; out=$2; id=io.github.dqfc.jamar
 mkdir -p "$out"
-xcrun simctl list devices available | tee "$out/devices.txt" | head -40
+xcrun simctl list devices available > "$out/devices.txt"
 pick() { xcrun simctl list devices available | grep -E "$1" | head -1 | grep -oE '[0-9A-F-]{36}'; }
 phone=$(pick '^ +iPhone [0-9]+ Pro \('); pad=$(pick '^ +iPad Pro 1[13]-inch')
 for device in "$phone" "$pad"; do xcrun simctl boot "$device" & done; wait
