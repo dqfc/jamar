@@ -65,8 +65,13 @@ func near(_ a: Double?, _ b: Double) -> Bool { a.map { abs($0 - b) < 1e-6 } ?? f
     let lead = studio.project.tracks[4]
     studio.select(clip: lead.clips.first { $0.length == 16 }?.id, on: lead.id)
     let roll = PianoRollView(studio: studio)
+    // A phone that is turned after opening: the notes have to stay in sight.
+    roll.bounds = CGRect(x: 0, y: 0, width: 280, height: 620)
+    roll.layoutSubviews()
     roll.bounds = CGRect(x: 0, y: 0, width: 660, height: 300)
     roll.layoutSubviews()
+    let sung = studio.pattern!.notes.map(\.key), above = roll.y(row: 127 - sung.max()!), below = roll.y(row: 128 - sung.min()!)
+    check(above >= roll.area.minY && below <= roll.area.maxY, "all notes are in sight after turning: \(above) to \(below) in \(roll.area)")
     draw(roll, "roll")
     roll.bounds = CGRect(x: 0, y: 0, width: 1180, height: 560)
     roll.layoutSubviews()

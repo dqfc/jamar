@@ -20,6 +20,7 @@ final class PianoRollView: CanvasView {
     private var drums = false
     private var shown: UUID?                     // the pattern the view was set up for
     private var ready = false
+    private var moved = false, sized = CGSize.zero
     private var kept: [Bool: (CGPoint, CGFloat, CGFloat)] = [:]    // scroll and zoom of the piano roll and of the steps
     private var lastTap: (id: UUID, at: Date)?
     private var painted: Set<String> = []
@@ -54,23 +55,29 @@ final class PianoRollView: CanvasView {
         inset.left = drums ? (bounds.width < 500 ? 78 : 104) : (bounds.width < 500 ? 40 : 56)
         inset.bottom = studio.showsVelocity && bounds.height > 230 ? laneHeight : 0
         rowHeights = drums ? 24...64 : 11...44
+        if ready, sized != area.size {
+            // Turning the phone or opening the keyboard: start over, or keep the middle once it was moved by hand.
+            if moved { scroll.y += (sized.height - area.height) / 2 } else { kept[drums] = nil; shown = nil }
+        }
         if bounds.width > 0, let pattern, shown != pattern.id { setUp(pattern) }
+        sized = area.size
         clampScroll()
         setNeedsDisplay()
     }
+    override func didScroll() { moved = true }
     private func setUp(_ pattern: Pattern) {
         shown = pattern.id
+        let used = pattern.notes.map(\.key), low = used.min() ?? 0, high = used.max() ?? 0
         if let (s, w, h) = kept[drums] { scroll = s; beatWidth = w; rowHeight = h } else {
             let bar = CGFloat(studio.project.beatsPerBar)
             beatWidth = drums ? max(64, min(150, area.width / bar)) : max(34, min(90, area.width / (bar * 2)))
-            rowHeight = drums ? min(44, max(30, area.height / 9)) : bounds.height > 500 ? 20 : 17
+            rowHeight = drums ? min(44, max(30, area.height / 9)) : min(bounds.height > 500 ? 20 : 17, max(13, area.height / CGFloat(high - low + 3)))
         }
         ready = true
         scroll.x = 0
         if drums { scroll.y = 0; return }
         // So that the notes are in the middle.
-        let used = pattern.notes.map(\.key)
-        let middle = used.isEmpty ? (studio.octave + 1) * 12 + 6 : (used.min()! + used.max()!) / 2
+        let middle = used.isEmpty ? (studio.octave + 1) * 12 + 6 : (low + high) / 2
         scroll.y = (CGFloat(127 - middle) + 0.5) * rowHeight - area.height / 2
     }
     override func layoutSubviews() { refresh(); super.layoutSubviews() }

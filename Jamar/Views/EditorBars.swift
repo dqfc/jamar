@@ -111,6 +111,10 @@ struct EditorBar: View {
         } label: { ChipFace(icon: "wand.and.stars", text: "Tools") }
             .accessibilityLabel("Note tools")
     }
+    private func barCount(_ p: Pattern) -> String {
+        let bars = p.length / Double(studio.project.beatsPerBar)
+        return bars.formatted(.number.precision(.fractionLength(0...2))) + (bars == 1 ? " bar" : " bars")
+    }
     private var patternMenu: some View {
         Menu {
             Button("Rename", systemImage: "pencil") { name = studio.pattern?.name ?? ""; naming = true }
@@ -119,7 +123,7 @@ struct EditorBar: View {
             if let p = studio.pattern, studio.project.uses(of: p.id) > 1 {
                 Button("Make This Clip Unique", systemImage: "square.split.2x1") { studio.makeUnique() }
             }
-        } label: { ChipFace(icon: "square.stack", text: studio.pattern.map { "\($0.name), \(($0.length / Double(studio.project.beatsPerBar)).formatted(.number.precision(.fractionLength(0...2)))) bars" } ?? "No pattern") }
+        } label: { ChipFace(icon: "square.stack", text: studio.pattern.map { "\($0.name), \(barCount($0))" } ?? "No pattern") }
             .disabled(studio.pattern == nil).accessibilityLabel("Pattern")
     }
 }

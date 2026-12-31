@@ -60,12 +60,12 @@ struct InstrumentBrowser: View {
         return Button { open = p.id } label: {
             VStack(alignment: .leading, spacing: 4) {
                 Image(systemName: p.icon).font(.system(size: 20, weight: .semibold))
-                Text(p.name).font(.system(size: 14, weight: .bold)).lineLimit(2).multilineTextAlignment(.leading)
+                Text(p.name).font(.system(size: 13, weight: .bold)).lineLimit(2).multilineTextAlignment(.leading)
                 if across != .compact { Text(p.about).font(.system(size: 12)).multilineTextAlignment(.leading) }
                 Text("\(p.count) sounds").font(.system(size: 11, weight: .medium)).opacity(0.8)
             }
             .foregroundStyle(Color(hex: on ? Theme.line : Theme.text))
-            .padding(10).frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.vertical, 10).padding(.horizontal, 8).frame(maxWidth: .infinity, alignment: .leading)
             .background(Color(hex: on ? p.color : Theme.raised), in: RoundedRectangle(cornerRadius: 10))
             .contentShape(Rectangle())
         }
