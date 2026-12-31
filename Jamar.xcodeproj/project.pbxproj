@@ -1,0 +1,148 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 77;
+	objects = {
+
+/* Build files */
+		4A414D415200000000000001 /* JamarCore in Frameworks */ = { isa = PBXBuildFile; productRef = 4A414D415200000000000002; };
+		4A414D415200000000000014 /* Assets.xcassets in Resources */ = { isa = PBXBuildFile; fileRef = 4A414D41520000000000001E; };
+		4A414D415200000000000015 /* Credits.txt in Resources */ = { isa = PBXBuildFile; fileRef = 4A414D41520000000000001F; };
+		4A414D415200000000000016 /* GeneralUser-GS.sf2 in Resources */ = { isa = PBXBuildFile; fileRef = 4A414D415200000000000020; };
+		4A414D415200000000000017 /* Jamar Sounds.sf2 in Resources */ = { isa = PBXBuildFile; fileRef = 4A414D415200000000000021; };
+		4A414D415200000000000018 /* jamar-sounds.json in Resources */ = { isa = PBXBuildFile; fileRef = 4A414D415200000000000022; };
+
+/* Files and folders */
+		4A414D415200000000000003 /* Jamar.app */ = { isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Jamar.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4A414D415200000000000004 /* Info.plist */ = { isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = Info.plist; path = Config/Info.plist; sourceTree = SOURCE_ROOT; };
+		4A414D41520000000000001E /* Assets.xcassets */ = { isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = "Assets.xcassets"; path = "Jamar/Resources/Assets.xcassets"; sourceTree = SOURCE_ROOT; };
+		4A414D41520000000000001F /* Credits.txt */ = { isa = PBXFileReference; lastKnownFileType = text; name = "Credits.txt"; path = "Jamar/Resources/Credits.txt"; sourceTree = SOURCE_ROOT; };
+		4A414D415200000000000020 /* GeneralUser-GS.sf2 */ = { isa = PBXFileReference; lastKnownFileType = file; name = "GeneralUser-GS.sf2"; path = "Jamar/Resources/Sounds/GeneralUser-GS.sf2"; sourceTree = SOURCE_ROOT; };
+		4A414D415200000000000021 /* Jamar Sounds.sf2 */ = { isa = PBXFileReference; lastKnownFileType = file; name = "Jamar Sounds.sf2"; path = "Jamar/Resources/Sounds/Jamar Sounds.sf2"; sourceTree = SOURCE_ROOT; };
+		4A414D415200000000000022 /* jamar-sounds.json */ = { isa = PBXFileReference; lastKnownFileType = text.json; name = "jamar-sounds.json"; path = "Jamar/Resources/Sounds/jamar-sounds.json"; sourceTree = SOURCE_ROOT; };
+		4A414D415200000000000028 /* App */ = { isa = PBXFileSystemSynchronizedRootGroup; name = App; path = Jamar/App; sourceTree = SOURCE_ROOT; };
+		4A414D415200000000000029 /* Model */ = { isa = PBXFileSystemSynchronizedRootGroup; name = Model; path = Jamar/Model; sourceTree = SOURCE_ROOT; };
+		4A414D41520000000000002A /* Views */ = { isa = PBXFileSystemSynchronizedRootGroup; name = Views; path = Jamar/Views; sourceTree = SOURCE_ROOT; };
+		4A414D415200000000000005 /* Main */ = { isa = PBXGroup; children = (
+				4A414D415200000000000028 /* App */,
+				4A414D415200000000000029 /* Model */,
+				4A414D41520000000000002A /* Views */,
+				4A414D415200000000000006 /* Resources */,
+				4A414D415200000000000004 /* Info.plist */,
+				4A414D415200000000000007 /* Products */,
+			); sourceTree = "<group>"; };
+		4A414D415200000000000006 /* Resources */ = { isa = PBXGroup; children = (
+				4A414D41520000000000001E /* Assets.xcassets */,
+				4A414D41520000000000001F /* Credits.txt */,
+				4A414D415200000000000020 /* GeneralUser-GS.sf2 */,
+				4A414D415200000000000021 /* Jamar Sounds.sf2 */,
+				4A414D415200000000000022 /* jamar-sounds.json */,
+			); name = Resources; sourceTree = "<group>"; };
+		4A414D415200000000000007 /* Products */ = { isa = PBXGroup; children = (
+				4A414D415200000000000003 /* Jamar.app */,
+			); name = Products; sourceTree = "<group>"; };
+
+/* Build phases */
+		4A414D415200000000000008 /* Sources */ = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		4A414D415200000000000009 /* Frameworks */ = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (
+				4A414D415200000000000001 /* JamarCore */,
+			); runOnlyForDeploymentPostprocessing = 0; };
+		4A414D41520000000000000A /* Resources */ = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (
+				4A414D415200000000000014 /* Assets.xcassets */,
+				4A414D415200000000000015 /* Credits.txt */,
+				4A414D415200000000000016 /* GeneralUser-GS.sf2 */,
+				4A414D415200000000000017 /* Jamar Sounds.sf2 */,
+				4A414D415200000000000018 /* jamar-sounds.json */,
+			); runOnlyForDeploymentPostprocessing = 0; };
+
+/* Target and project */
+		4A414D41520000000000000B /* Jamar */ = { isa = PBXNativeTarget; buildConfigurationList = 4A414D41520000000000000D; buildPhases = (
+				4A414D415200000000000008 /* Sources */,
+				4A414D415200000000000009 /* Frameworks */,
+				4A414D41520000000000000A /* Resources */,
+			); buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (
+				4A414D415200000000000028 /* App */,
+				4A414D415200000000000029 /* Model */,
+				4A414D41520000000000002A /* Views */,
+			); name = Jamar; packageProductDependencies = (
+				4A414D415200000000000002 /* JamarCore */,
+			); productName = Jamar; productReference = 4A414D415200000000000003; productType = "com.apple.product-type.application"; };
+		4A414D41520000000000000C /* Project object */ = { isa = PBXProject; attributes = { BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 2600; }; buildConfigurationList = 4A414D41520000000000000E; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base); mainGroup = 4A414D415200000000000005; minimizedProjectReferenceProxies = 1; packageReferences = (
+				4A414D41520000000000000F /* JamarKit */,
+			); preferredProjectObjectVersion = 77; productRefGroup = 4A414D415200000000000007; projectDirPath = ""; projectRoot = ""; targets = (
+				4A414D41520000000000000B /* Jamar */,
+			); };
+		4A414D41520000000000000F /* JamarKit */ = { isa = XCLocalSwiftPackageReference; relativePath = JamarKit; };
+		4A414D415200000000000002 /* JamarCore */ = { isa = XCSwiftPackageProductDependency; productName = JamarCore; };
+
+/* Settings */
+		4A414D415200000000000010 /* Debug */ = { isa = XCBuildConfiguration; buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			}; name = Debug; };
+		4A414D415200000000000011 /* Release */ = { isa = XCBuildConfiguration; buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			}; name = Release; };
+		4A414D415200000000000012 /* Debug */ = { isa = XCBuildConfiguration; buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Config/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.dqfc.jamar;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			}; name = Debug; };
+		4A414D415200000000000013 /* Release */ = { isa = XCBuildConfiguration; buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Config/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.dqfc.jamar;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			}; name = Release; };
+		4A414D41520000000000000E /* Project configurations */ = { isa = XCConfigurationList; buildConfigurations = (
+				4A414D415200000000000010 /* Debug */,
+				4A414D415200000000000011 /* Release */,
+			); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		4A414D41520000000000000D /* Target configurations */ = { isa = XCConfigurationList; buildConfigurations = (
+				4A414D415200000000000012 /* Debug */,
+				4A414D415200000000000013 /* Release */,
+			); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+	};
+	rootObject = 4A414D41520000000000000C /* Project object */;
+}

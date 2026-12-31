@@ -1,0 +1,101 @@
+# Builds the app for iPhone and iPad and publishes it as "Development release".
+# Macs are scarce, so everything that can be checked on Linux is checked first,
+# and only changes to the app itself start a build.
+# With [screenshots] in the commit message, or the box ticked when started by hand,
+# the app is also tried in the simulator.
+name: Build
+
+on:
+  push:
+    branches: ['**']
+    paths: ['Jamar/**', 'JamarKit/**', 'Jamar.xcodeproj/**', 'Config/**', 'tools/linux-check/**', '.github/workflows/build.yml']
+  workflow_dispatch:
+    inputs:
+      screenshots:
+        description: Also try the app in the simulator and take screenshots
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Test on Linux
+    runs-on: ubuntu-latest
+    container: swift:6.2-noble
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Engine, files and exports
+        run: swift test --package-path JamarKit --parallel
+      - name: The app
+        run: tools/linux-check/run.sh
+
+  ios:
+    name: iPhone and iPad
+    needs: check
+    runs-on: macos-26
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TRY: ${{ inputs.screenshots || contains(github.event.head_commit.message, '[screenshots]') }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild -version
+          xcodebuild build -project Jamar.xcodeproj -scheme Jamar -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath build CURRENT_PROJECT_VERSION=$GITHUB_RUN_NUMBER CODE_SIGNING_ALLOWED=NO > build.log 2>&1 \
+            || { grep -E 'error:|fatal' build.log | sort -u | head -80; tail -30 build.log; exit 1; }
+          grep -E '/Jamar/.*warning:' build.log | sort -u | head -40 || true
+
+      - name: Make the IPA
+        run: |
+          app=build/Build/Products/Release-iphoneos/Jamar.app
+          ls -l "$app"
+          for file in Jamar Info.plist Assets.car GeneralUser-GS.sf2 'Jamar Sounds.sf2' jamar-sounds.json Credits.txt; do
+            test -s "$app/$file" || { echo "::error::$file is missing"; exit 1; }
+          done
+          mkdir Payload && cp -R "$app" Payload/
+          zip -qr9 Jamar.ipa Payload
+          ls -lh Jamar.ipa
+
+      - name: Publish the development release
+        run: |
+          cat > notes.md <<EOF
+          The newest version of Jamar, built automatically from ${GITHUB_SHA::7} on $(date -u '+%Y-%m-%d'), build $GITHUB_RUN_NUMBER.
+
+          **Jamar.ipa** is for iPhone and iPad with iOS 18 or newer. It is not signed, so install it with a sideloading tool such as AltStore, SideStore or Sideloadly.
+          EOF
+          if gh release view development > /dev/null 2>&1; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/development" -f sha="$GITHUB_SHA" -F force=true > /dev/null
+            gh release upload development Jamar.ipa --clobber
+            gh release edit development --title 'Development release' --notes-file notes.md --prerelease
+          else
+            gh release create development Jamar.ipa --target "$GITHUB_SHA" --title 'Development release' --notes-file notes.md --prerelease
+          fi
+
+      - name: Try it in the simulator
+        if: env.TRY == 'true'
+        run: |
+          xcodebuild build -project Jamar.xcodeproj -scheme Jamar -configuration Release -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath simulator ARCHS=arm64 CODE_SIGNING_ALLOWED=NO > simulator.log 2>&1 || { grep -E 'error:' simulator.log | sort -u | head -40; exit 1; }
+          tools/simulator.sh simulator/Build/Products/Release-iphonesimulator/Jamar.app shots
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always() && env.TRY == 'true'
+        with:
+          name: screenshots
+          path: |
+            shots
+            *.log
+          retention-days: 7
