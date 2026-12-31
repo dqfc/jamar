@@ -24,14 +24,16 @@ enum Tool: String, CaseIterable {
 @Observable final class Levels {
     var position = 0.0                           // of the engine, in beats
     var tracks = [Float](repeating: 0, count: Project.maxTracks)
-    var left: Float = 0, right: Float = 0
+    var left: Float = 0
+    var right: Float = 0
 }
 
 @Observable final class Studio {
     // --- the song ---
     private(set) var project: Project { didSet { engineBehind = true } }
     private(set) var songID = ""
-    private(set) var canUndo = false, canRedo = false
+    private(set) var canUndo = false
+    private(set) var canRedo = false
 
     // --- what is shown and selected ---
     var page = Page.song
@@ -41,15 +43,19 @@ enum Tool: String, CaseIterable {
     var tool = Tool.draw
     var snap = 0.25                              // in beats, 0 is off
     var chord = 0                                // index in NoteTools.chords
-    var noteLength = 0.25, noteVelocity = 100
-    var showsKeys = false, showsVelocity = true, showsGhosts = true
+    var noteLength = 0.25
+    var noteVelocity = 100
+    var showsKeys = false
+    var showsVelocity = true
+    var showsGhosts = true
     var drumGrid = true                          // the step sequencer instead of the piano roll, for drums
     var trackScroll: CGFloat = 0
     var octave = 4
     var message: String?                         // shown as an alert
 
     // --- transport ---
-    private(set) var playing = false, recording = false
+    private(set) var playing = false
+    private(set) var recording = false
     var patternMode = false { didSet { if patternMode != oldValue { modeChanged() } } }
     var metronome = false { didSet { engine.setMetronome(metronome || (recording && countIn)) } }
     var countIn = true
@@ -63,7 +69,8 @@ enum Tool: String, CaseIterable {
     @ObservationIgnored private let live: LiveSounds
     @ObservationIgnored private var clock: FrameClock?
     @ObservationIgnored private var engineBehind = true
-    @ObservationIgnored private var undoStack: [Project] = [], redoStack: [Project] = []
+    @ObservationIgnored private var undoStack: [Project] = []
+    @ObservationIgnored private var redoStack: [Project] = []
     @ObservationIgnored private var before: Project?
     @ObservationIgnored private var saveAt: Date?
     @ObservationIgnored private var playedFrom = 0.0
@@ -135,16 +142,17 @@ enum Tool: String, CaseIterable {
     func loadRecordings() {
         let files = Set(project.tracks.flatMap(\.clips).compactMap(\.audio?.file)).filter { sounds.loaded($0) == nil }
         guard !files.isEmpty else { return }
-        let sounds = sounds
-        DispatchQueue.global(qos: .userInitiated).async {
-            let missing = files.filter { sounds.audio(named: $0) == nil }
-            DispatchQueue.main.async { [weak self] in
-                self?.recordingsChanged += 1
-                self?.resend = true
-                self?.engineBehind = true
-                if !missing.isEmpty { self?.message = "\(missing.count) recording(s) of this song could not be read." }
-            }
+        let library = sounds
+        DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+            let missing = files.filter { library.audio(named: $0) == nil }
+            DispatchQueue.main.async { [weak self] in self?.recordingsRead(missing: missing.count) }
         }
+    }
+    private func recordingsRead(missing: Int) {
+        recordingsChanged += 1
+        resend = true
+        engineBehind = true
+        if missing > 0 { message = "Some recordings of this song could not be read (\(missing))." }
     }
     var recordingsChanged = 0
     @ObservationIgnored private var resend = false
@@ -166,7 +174,7 @@ enum Tool: String, CaseIterable {
         saveAt = nil
         guard !songID.isEmpty else { return }
         store.save(project, songID) { [weak self] why in
-            DispatchQueue.main.async { self?.message = "The song could not be saved. \(why)" }
+            DispatchQueue.main.async { [weak self] in self?.message = "The song could not be saved. \(why)" }
         }
     }
 
@@ -199,11 +207,12 @@ enum Tool: String, CaseIterable {
 
     // --- changing the song ---
     // A single change, as one step of undo.
-    func edit(_ change: (inout Project) -> Void) { begin(); change(&project); end() }
+    func edit(_ change: (inout Project) -> Void) { begin(); live(change); end() }
 
     // A change that goes on while a finger moves: begin, any number of live, end.
     func begin() { if before == nil { before = project } }
-    func live(_ change: (inout Project) -> Void) { change(&project) }
+    // The change is made to a copy, so it may read the song while it runs.
+    func live(_ change: (inout Project) -> Void) { var copy = project; change(&copy); project = copy }
     func end() {
         guard let old = before else { return }
         before = nil
@@ -214,12 +223,12 @@ enum Tool: String, CaseIterable {
         updateUndo()
         saveAt = Date().addingTimeInterval(1.5)
     }
-    func undo() { step(&undoStack, &redoStack) }
-    func redo() { step(&redoStack, &undoStack) }
-    private func step(_ from: inout [Project], _ to: inout [Project]) {
+    func undo() { step(\.undoStack, \.redoStack) }
+    func redo() { step(\.redoStack, \.undoStack) }
+    private func step(_ from: ReferenceWritableKeyPath<Studio, [Project]>, _ to: ReferenceWritableKeyPath<Studio, [Project]>) {
         end()
-        guard !recording, let next = from.popLast() else { return }
-        to.append(project)
+        guard !recording, let next = self[keyPath: from].popLast() else { return }
+        self[keyPath: to].append(project)
         project = next
         updateUndo()
         reselect()

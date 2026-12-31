@@ -86,7 +86,9 @@ class CanvasView: UIView, UIGestureRecognizerDelegate {
         if g.state == .began {
             let t = g.translation(in: self)
             speed = .zero
-            taken = dragBegan(at: CGPoint(x: p.x - t.x, y: p.y - t.y))
+            let start = CGPoint(x: p.x - t.x, y: p.y - t.y)
+            taken = dragBegan(at: start)
+            if taken { dragMoved(to: start) }        // so that painting does not miss the first place
         }
         guard taken else { scrolled(g); return }
         switch g.state {

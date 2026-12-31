@@ -149,6 +149,7 @@ struct ExportView: View {
         options.format = kind == .wav ? .wav : .mp3
         options.bitrate = bitrate; options.normalize = normalize; options.artist = artist
         if project.loopOn, loopOnly { options.range = project.loopStart...project.loopEnd }
+        let final = options
         let name = project.name.components(separatedBy: CharacterSet(charactersIn: "/\\:?*\"<>|\n")).joined(separator: "-")
         let url = URL.temporaryDirectory.appending(path: (name.isEmpty ? "Song" : name) + (kind == .project ? ".jamar" : "." + kind.rawValue.lowercased()))
         self.job = job
@@ -158,14 +159,14 @@ struct ExportView: View {
             do {
                 if kind == .project { try store.pack(project, id, fonts: fonts, to: url); made = url }
                 else {
-                    let done = try Exporter.export(project, sounds: sounds, to: url, options: options) { p in
+                    let done = try Exporter.export(project, sounds: sounds, to: url, options: final) { p in
                         if p - shown >= 0.01 { shown = p; DispatchQueue.main.async { if self.progress != nil { self.progress = p } } }
                         return !job.cancelled
                     }
                     if done { made = url }
                 }
             } catch { problem = error.localizedDescription }
-            DispatchQueue.main.async {
+            DispatchQueue.main.async { [made, problem] in
                 progress = nil
                 result = made
                 if let problem { studio.message = "The export did not work. \(problem)" }

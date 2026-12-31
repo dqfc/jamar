@@ -14,7 +14,7 @@ final class AudioHost {
     init() {
         connect()
         let center = NotificationCenter.default
-        func on(_ name: Notification.Name, _ body: @escaping (Notification) -> Void) {
+        func on(_ name: Notification.Name, _ body: @escaping @Sendable (Notification) -> Void) {
             observers.append(center.addObserver(forName: name, object: nil, queue: .main, using: body))
         }
         on(AVAudioSession.interruptionNotification) { [weak self] note in
