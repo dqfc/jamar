@@ -22,6 +22,9 @@ struct StudioView: View {
         }
         .background(Color(hex: Theme.window).ignoresSafeArea())
         .foregroundStyle(Color(hex: Theme.text))
+        #if targetEnvironment(simulator)
+        .onAppear { sheet = SelfCheck.sheet ?? (UserDefaults.standard.string(forKey: "sheet") == "instrument" ? studio.trackID.map(Sheet.instrument) : UserDefaults.standard.string(forKey: "sheet") == "effects" ? studio.trackID.map(Sheet.effects) : nil) }
+        #endif
         .sheet(item: $sheet) { sheet in
             content(of: sheet)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)

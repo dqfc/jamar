@@ -14,7 +14,12 @@ struct JamarApp: App {
                 .persistentSystemOverlays(.hidden)
                 .defersSystemGestures(on: .bottom)
                 .onOpenURL { studio.importFile($0) }
-                .onAppear { studio.wake() }
+                .onAppear {
+                    studio.wake()
+                    #if targetEnvironment(simulator)
+                    SelfCheck.run(studio)
+                    #endif
+                }
         }
         .onChange(of: phase) { _, now in
             if now == .active { studio.wake() }
