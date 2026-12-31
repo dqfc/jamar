@@ -30,6 +30,8 @@ A music studio for iPhone and iPad. Songs are put together from clips on tracks,
 
 ## Building
 
+The website at [dqfc.github.io/jamar](https://dqfc.github.io/jamar/) is the `gh-pages` branch.
+
 Open `Jamar.xcodeproj` with Xcode 26 and run it. To build without a Mac, push: the [workflow](.github/workflows/build.yml) tests on Linux first, and only uses a Mac when the app itself has changed and all checks pass. Then it replaces the development release.
 
 Most of the app can be worked on without a Mac:

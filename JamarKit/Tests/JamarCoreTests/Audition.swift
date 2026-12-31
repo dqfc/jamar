@@ -33,3 +33,22 @@ func audition() async throws {
         try await group.waitForAll()
     }
 }
+
+// Writes the demo song for the website, one file per track and its notes:
+//   JAMAR_STEMS=/some/folder swift test --filter stems
+@Test(.enabled(if: ProcessInfo.processInfo.environment["JAMAR_STEMS"] != nil))
+func stems() throws {
+    struct Out: Encodable { struct T: Encodable { var name: String, color: Int, drums: Bool, instrument: String, notes: [[Double]] }; var tempo: Double, end: Double, tracks: [T] }
+    let folder = URL(fileURLWithPath: ProcessInfo.processInfo.environment["JAMAR_STEMS"]!)
+    let song = Templates.demo(catalog: catalog)
+    var out = Out(tempo: song.tempo, end: song.end, tracks: [])
+    for (i, track) in song.tracks.enumerated() {
+        var solo = song
+        solo.tracks[i].solo = true
+        var o = ExportOptions(); o.bitrate = 128
+        try Exporter.export(solo, sounds: TestSounds.shared, to: folder.appendingPathComponent("track\(i + 1).mp3"), options: o)
+        out.tracks.append(.init(name: track.name, color: track.color, drums: track.kind == .drums, instrument: track.instrument?.name ?? "",
+                                notes: song.flatNotes().filter { $0.track == i }.map { [$0.start, ($0.length * 1000).rounded() / 1000, Double($0.key), Double($0.velocity)] }))
+    }
+    try JSONEncoder().encode(out).write(to: folder.appendingPathComponent("demo.json"))
+}
