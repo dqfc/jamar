@@ -74,7 +74,7 @@ public final class Engine: @unchecked Sendable {
             je_set_instrument(handle, Int32(track), nil, 0)
             return
         }
-        je_set_instrument(handle, Int32(track), font.handle, Int32(font.index(bank: ref.bank, preset: ref.preset)))
+        je_set_instrument(handle, Int32(track), font.handle, Int32(font.index(of: ref)))
     }
 
     // After a SoundFont has been added or removed.

@@ -113,7 +113,7 @@
    ]
   },
   {
-   "name": "Acid Lead",
+   "name": "Init Saw 8000",
    "category": "Leads",
    "bank": 0,
    "preset": 14,
@@ -122,105 +122,64 @@
    ]
   },
   {
-   "name": "Init Saw 8000",
-   "category": "Leads",
-   "bank": 0,
-   "preset": 15,
-   "review": [
-    "pitched from a single recording"
-   ]
-  },
-  {
-   "name": "Wide Supersaw",
-   "category": "Leads",
-   "bank": 0,
-   "preset": 16,
-   "review": [
-    "loop may be audible (-0.04)",
-    "pitched from a single recording"
-   ]
-  },
-  {
    "name": "Saw Bass",
    "category": "Bass",
    "bank": 0,
-   "preset": 17
+   "preset": 15
   },
   {
    "name": "Detuned Bass",
    "category": "Bass",
    "bank": 0,
-   "preset": 18
+   "preset": 16
   },
   {
    "name": "Short Square Bass",
    "category": "Bass",
    "bank": 0,
-   "preset": 19
-  },
-  {
-   "name": "Gooey FM Bass",
-   "category": "Bass",
-   "bank": 0,
-   "preset": 20,
-   "review": [
-    "C2 sounds +5.4 semitones off",
-    "G2 sounds +5.3 semitones off",
-    "D3 sounds +4.0 semitones off",
-    "A3 sounds +3.7 semitones off"
-   ]
-  },
-  {
-   "name": "Grizzle Bass",
-   "category": "Bass",
-   "bank": 0,
-   "preset": 21,
-   "review": [
-    "C2 sounds +1.3 semitones off",
-    "G2 sounds +3.4 semitones off"
-   ]
+   "preset": 17
   },
   {
    "name": "Pulse Bass",
    "category": "Bass",
    "bank": 0,
-   "preset": 22
+   "preset": 18
   },
   {
    "name": "Snap Bass",
    "category": "Bass",
    "bank": 0,
-   "preset": 23
+   "preset": 19
   },
   {
    "name": "Plastic Bass",
    "category": "Bass",
    "bank": 0,
-   "preset": 24
+   "preset": 20
   },
   {
    "name": "Squidgy Bass",
    "category": "Bass",
    "bank": 0,
-   "preset": 25
+   "preset": 21
   },
   {
    "name": "Doubles Bass",
    "category": "Bass",
    "bank": 0,
-   "preset": 26
+   "preset": 22
   },
   {
    "name": "Kraft Short Bass",
    "category": "Bass",
    "bank": 0,
-   "preset": 27
+   "preset": 23
   },
   {
    "name": "Dubstep Growl",
    "category": "Bass",
    "bank": 0,
-   "preset": 28,
+   "preset": 24,
    "review": [
     "pitched from a single recording"
    ]
@@ -229,7 +188,7 @@
    "name": "Future Bounce Bass",
    "category": "Bass",
    "bank": 0,
-   "preset": 29,
+   "preset": 25,
    "review": [
     "pitched from a single recording"
    ]
@@ -238,7 +197,7 @@
    "name": "Wobble Bass",
    "category": "Bass",
    "bank": 0,
-   "preset": 30,
+   "preset": 26,
    "review": [
     "pitched from a single recording"
    ]
@@ -247,7 +206,7 @@
    "name": "Long 808",
    "category": "Bass",
    "bank": 0,
-   "preset": 31,
+   "preset": 27,
    "review": [
     "pitched from a single recording"
    ]
@@ -256,7 +215,7 @@
    "name": "Synthwave Bass",
    "category": "Bass",
    "bank": 0,
-   "preset": 32,
+   "preset": 28,
    "review": [
     "pitched from a single recording"
    ]
@@ -265,37 +224,37 @@
    "name": "Rich Pluck",
    "category": "Plucks",
    "bank": 0,
-   "preset": 33
+   "preset": 29
   },
   {
    "name": "Pulse Pluck",
    "category": "Plucks",
    "bank": 0,
-   "preset": 34
+   "preset": 30
   },
   {
    "name": "Chicken Pluck",
    "category": "Plucks",
    "bank": 0,
-   "preset": 35
+   "preset": 31
   },
   {
    "name": "Rave Stab",
    "category": "Plucks",
    "bank": 0,
-   "preset": 36
+   "preset": 32
   },
   {
    "name": "DCO Piano",
    "category": "Plucks",
    "bank": 0,
-   "preset": 37
+   "preset": 33
   },
   {
    "name": "EDM Pluck",
    "category": "Plucks",
    "bank": 0,
-   "preset": 38,
+   "preset": 34,
    "review": [
     "pitched from a single recording"
    ]
@@ -304,7 +263,7 @@
    "name": "Phonk Cowbell",
    "category": "Plucks",
    "bank": 0,
-   "preset": 39,
+   "preset": 35,
    "review": [
     "pitched from a single recording"
    ]
@@ -313,19 +272,19 @@
    "name": "Open Pad",
    "category": "Pads",
    "bank": 0,
-   "preset": 40
+   "preset": 36
   },
   {
    "name": "Bored Pad",
    "category": "Pads",
    "bank": 0,
-   "preset": 41
+   "preset": 37
   },
   {
    "name": "Unison Pad",
    "category": "Pads",
    "bank": 0,
-   "preset": 42,
+   "preset": 38,
    "review": [
     "loop may be audible (0.49)"
    ]
@@ -334,61 +293,43 @@
    "name": "Dark Chorus Pad",
    "category": "Pads",
    "bank": 0,
-   "preset": 43
+   "preset": 39
   },
   {
    "name": "PWM Strings",
    "category": "Pads",
    "bank": 0,
-   "preset": 44
+   "preset": 40
   },
   {
    "name": "Noisy Pad",
    "category": "Pads",
    "bank": 0,
-   "preset": 45
+   "preset": 41
   },
   {
    "name": "Wobble Brass",
    "category": "Brass & FX",
    "bank": 0,
-   "preset": 46
+   "preset": 42
   },
   {
    "name": "Baby Brass",
    "category": "Brass & FX",
    "bank": 0,
-   "preset": 47
-  },
-  {
-   "name": "FM Crazy",
-   "category": "Brass & FX",
-   "bank": 0,
-   "preset": 48,
-   "review": [
-    "G#5 sounds -0.9 semitones off"
-   ]
+   "preset": 43
   },
   {
    "name": "FM Drama",
    "category": "Brass & FX",
    "bank": 0,
-   "preset": 49,
+   "preset": 44,
    "review": [
     "loop may be audible (0.41)",
     "loop may be audible (0.48)",
     "loop may be audible (0.41)",
     "loop may be audible (0.43)",
     "loop may be audible (0.36)"
-   ]
-  },
-  {
-   "name": "Devistator",
-   "category": "Brass & FX",
-   "bank": 0,
-   "preset": 50,
-   "review": [
-    "G#5 sounds +4.9 semitones off"
    ]
   },
   {

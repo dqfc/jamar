@@ -37,6 +37,11 @@ public final class SoundFont: @unchecked Sendable {
         return 0
     }
 
+    // By name first: the numbers change when a sound is taken out of the bundled library.
+    public func index(of ref: InstrumentRef) -> Int {
+        presets.first { $0.name == ref.name && $0.isDrums == (ref.bank >= 128) }?.index ?? index(bank: ref.bank, preset: ref.preset)
+    }
+
     public func keyRange(preset index: Int) -> ClosedRange<Int> {
         var low: Int32 = 0, high: Int32 = 127
         je_font_preset_range(handle, Int32(index), &low, &high)

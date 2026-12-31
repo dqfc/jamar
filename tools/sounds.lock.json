@@ -19,16 +19,6 @@
    "pitch": "C"
   }
  ],
- "Acid Lead": [
-  {
-   "id": 817448,
-   "name": "Acid Lead One Shoot 1( C Note)",
-   "by": "CAT-FOX_ALEX",
-   "seconds": 5.59821,
-   "url": "https://cdn.freesound.org/previews/817/817448_17675683-hq.ogg",
-   "pitch": "C"
-  }
- ],
  "Init Saw 8000": [
   {
    "id": 275439,
@@ -37,16 +27,6 @@
    "seconds": 0.894762,
    "url": "https://cdn.freesound.org/previews/275/275439_3090557-hq.ogg",
    "pitch": "C"
-  }
- ],
- "Wide Supersaw": [
-  {
-   "id": 726354,
-   "name": "Supersaw at 220hz A3",
-   "by": "0x07wav",
-   "seconds": 11.1166,
-   "url": "https://cdn.freesound.org/previews/726/726354_15743351-hq.ogg",
-   "pitch": "A"
   }
  ],
  "Dubstep Growl": [
@@ -1129,74 +1109,6 @@
    "note": 57
   }
  ],
- "Gooey FM Bass": [
-  {
-   "id": 299519,
-   "name": "MFB Kraftzwerg - Gooey FM - C2 (Gooey FM-36-127.aif)",
-   "by": "modularsamples",
-   "seconds": 13.3399,
-   "url": "https://cdn.freesound.org/previews/299/299519_2050105-hq.ogg",
-   "note": 36
-  },
-  {
-   "id": 299526,
-   "name": "MFB Kraftzwerg - Gooey FM - F#2 (Gooey FM-43-127.aif)",
-   "by": "modularsamples",
-   "seconds": 13.3051,
-   "url": "https://cdn.freesound.org/previews/299/299526_2050105-hq.ogg",
-   "note": 43
-  },
-  {
-   "id": 299533,
-   "name": "MFB Kraftzwerg - Gooey FM - D3 (Gooey FM-50-127.aif)",
-   "by": "modularsamples",
-   "seconds": 13.4444,
-   "url": "https://cdn.freesound.org/previews/299/299533_2050105-hq.ogg",
-   "note": 50
-  },
-  {
-   "id": 299540,
-   "name": "MFB Kraftzwerg - Gooey FM - A3 (Gooey FM-57-127.aif)",
-   "by": "modularsamples",
-   "seconds": 13.3283,
-   "url": "https://cdn.freesound.org/previews/299/299540_2050105-hq.ogg",
-   "note": 57
-  }
- ],
- "Grizzle Bass": [
-  {
-   "id": 313182,
-   "name": "Yamaha CS-30L - Grizzle Bass - C2 (Grizzle Bass-36-127.aif)",
-   "by": "modularsamples",
-   "seconds": 10.6115,
-   "url": "https://cdn.freesound.org/previews/313/313182_2050105-hq.ogg",
-   "note": 36
-  },
-  {
-   "id": 313189,
-   "name": "Yamaha CS-30L - Grizzle Bass - F#2 (Grizzle Bass-43-127.aif)",
-   "by": "modularsamples",
-   "seconds": 10.5651,
-   "url": "https://cdn.freesound.org/previews/313/313189_2050105-hq.ogg",
-   "note": 43
-  },
-  {
-   "id": 313196,
-   "name": "Yamaha CS-30L - Grizzle Bass - D3 (Grizzle Bass-50-127.aif)",
-   "by": "modularsamples",
-   "seconds": 10.5999,
-   "url": "https://cdn.freesound.org/previews/313/313196_2050105-hq.ogg",
-   "note": 50
-  },
-  {
-   "id": 313203,
-   "name": "Yamaha CS-30L - Grizzle Bass - A3 (Grizzle Bass-57-127.aif)",
-   "by": "modularsamples",
-   "seconds": 10.6231,
-   "url": "https://cdn.freesound.org/previews/313/313203_2050105-hq.ogg",
-   "note": 57
-  }
- ],
  "Pulse Bass": [
   {
    "id": 302614,
@@ -2067,56 +1979,6 @@
    "note": 78
   }
  ],
- "FM Crazy": [
-  {
-   "id": 313087,
-   "name": "Yamaha CS-30L - FM Crazy - A2 (FM Crazy-45-127.aif)",
-   "by": "modularsamples",
-   "seconds": 0.696599,
-   "url": "https://cdn.freesound.org/previews/313/313087_2050105-hq.ogg",
-   "note": 45
-  },
-  {
-   "id": 313094,
-   "name": "Yamaha CS-30L - FM Crazy - E3 (FM Crazy-52-127.aif)",
-   "by": "modularsamples",
-   "seconds": 0.696599,
-   "url": "https://cdn.freesound.org/previews/313/313094_2050105-hq.ogg",
-   "note": 52
-  },
-  {
-   "id": 313101,
-   "name": "Yamaha CS-30L - FM Crazy - B3 (FM Crazy-59-127.aif)",
-   "by": "modularsamples",
-   "seconds": 0.696599,
-   "url": "https://cdn.freesound.org/previews/313/313101_2050105-hq.ogg",
-   "note": 59
-  },
-  {
-   "id": 313108,
-   "name": "Yamaha CS-30L - FM Crazy - F4 (FM Crazy-66-127.aif)",
-   "by": "modularsamples",
-   "seconds": 0.719819,
-   "url": "https://cdn.freesound.org/previews/313/313108_2050105-hq.ogg",
-   "note": 66
-  },
-  {
-   "id": 313115,
-   "name": "Yamaha CS-30L - FM Crazy - C#5 (FM Crazy-73-127.aif)",
-   "by": "modularsamples",
-   "seconds": 0.650159,
-   "url": "https://cdn.freesound.org/previews/313/313115_2050105-hq.ogg",
-   "note": 73
-  },
-  {
-   "id": 313122,
-   "name": "Yamaha CS-30L - FM Crazy - G5 (FM Crazy-80-127.aif)",
-   "by": "modularsamples",
-   "seconds": 0.650159,
-   "url": "https://cdn.freesound.org/previews/313/313122_2050105-hq.ogg",
-   "note": 80
-  }
- ],
  "FM Drama": [
   {
    "id": 300271,
@@ -2164,56 +2026,6 @@
    "by": "modularsamples",
    "seconds": 10.2623,
    "url": "https://cdn.freesound.org/previews/300/300341_2050105-hq.ogg",
-   "note": 80
-  }
- ],
- "Devistator": [
-  {
-   "id": 312673,
-   "name": "Yamaha CS-30L - Devistator - A2 (Devistator-45-127.aif)",
-   "by": "modularsamples",
-   "seconds": 10.6812,
-   "url": "https://cdn.freesound.org/previews/312/312673_2050105-hq.ogg",
-   "note": 45
-  },
-  {
-   "id": 312680,
-   "name": "Yamaha CS-30L - Devistator - E3 (Devistator-52-127.aif)",
-   "by": "modularsamples",
-   "seconds": 10.6812,
-   "url": "https://cdn.freesound.org/previews/312/312680_2050105-hq.ogg",
-   "note": 52
-  },
-  {
-   "id": 312687,
-   "name": "Yamaha CS-30L - Devistator - B3 (Devistator-59-127.aif)",
-   "by": "modularsamples",
-   "seconds": 10.6696,
-   "url": "https://cdn.freesound.org/previews/312/312687_2050105-hq.ogg",
-   "note": 59
-  },
-  {
-   "id": 312694,
-   "name": "Yamaha CS-30L - Devistator - F4 (Devistator-66-127.aif)",
-   "by": "modularsamples",
-   "seconds": 10.7392,
-   "url": "https://cdn.freesound.org/previews/312/312694_2050105-hq.ogg",
-   "note": 66
-  },
-  {
-   "id": 312701,
-   "name": "Yamaha CS-30L - Devistator - C#5 (Devistator-73-127.aif)",
-   "by": "modularsamples",
-   "seconds": 10.7392,
-   "url": "https://cdn.freesound.org/previews/312/312701_2050105-hq.ogg",
-   "note": 73
-  },
-  {
-   "id": 312708,
-   "name": "Yamaha CS-30L - Devistator - G5 (Devistator-80-127.aif)",
-   "by": "modularsamples",
-   "seconds": 10.7624,
-   "url": "https://cdn.freesound.org/previews/312/312708_2050105-hq.ogg",
    "note": 80
   }
  ]
