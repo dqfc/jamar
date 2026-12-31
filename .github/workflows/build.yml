@@ -7,7 +7,7 @@ name: Build
 
 on:
   push:
-    branches: [main, 'claude/**']
+    branches: [main]
     paths: ['Jamar/**', 'JamarKit/**', 'Jamar.xcodeproj/**', 'Config/**', 'tools/linux-check/**', '.github/workflows/build.yml']
   workflow_dispatch:
     inputs:
@@ -29,20 +29,8 @@ jobs:
     runs-on: ubuntu-latest
     container: swift:6.2-noble
     timeout-minutes: 20
-    outputs:
-      released: ${{ steps.look.outputs.released }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      # A commit that was built on a working branch is not built again when it reaches main.
-      - name: Is this commit released already?
-        id: look
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          there=$(git -c "http.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" \
-            ls-remote "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" refs/tags/development || true)
-          [[ $there == "$GITHUB_SHA"* ]] && echo released=true | tee -a "$GITHUB_OUTPUT" || echo released=false | tee -a "$GITHUB_OUTPUT"
       - name: Engine, files and exports
         run: swift test --package-path JamarKit --parallel
       - name: The app
@@ -51,7 +39,6 @@ jobs:
   ios:
     name: iPhone and iPad
     needs: check
-    if: needs.check.outputs.released != 'true' || github.event_name == 'workflow_dispatch'
     runs-on: macos-26
     timeout-minutes: 40
     permissions:
