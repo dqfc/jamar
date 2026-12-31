@@ -7,6 +7,7 @@ extension UIView {
 final class FrameClock { init(fps: Float = 60, _ action: @escaping @MainActor (Double) -> Void) {}; func stop() {} }
 func drawText(_ text: String, at p: CGPoint, size: CGFloat, color: UIColor, bold: Bool = false) { currentContext?.text(text, p, size, color.cgColor, bold) }
 @MainActor func tick(_ style: UIImpactFeedbackGenerator.FeedbackStyle = .light) {}
+@MainActor func pickFiles(many: Bool, _ use: @escaping @MainActor ([URL]) -> Void) {}
 
 extension URL {
     static var documentsDirectory: URL { folder("Documents") }

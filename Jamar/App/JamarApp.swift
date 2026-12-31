@@ -13,7 +13,7 @@ struct JamarApp: App {
                 .statusBarHidden()
                 .persistentSystemOverlays(.hidden)
                 .defersSystemGestures(on: .bottom)
-                .onOpenURL { studio.importFile($0) }
+                .onOpenURL { studio.receive($0) }
                 .onAppear {
                     studio.wake()
                     #if targetEnvironment(simulator)
@@ -22,7 +22,10 @@ struct JamarApp: App {
                 }
         }
         .onChange(of: phase) { _, now in
-            if now == .active { studio.wake() }
+            if now == .active {
+                studio.wake()
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1) { studio.emptyInbox() }
+            }
             if now == .background { studio.sleep() }
         }
     }

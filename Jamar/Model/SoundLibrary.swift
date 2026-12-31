@@ -33,7 +33,7 @@ final class SoundLibrary: SoundSource, @unchecked Sendable {
     static func isBundled(_ font: String) -> Bool { font == InstrumentRef.generalUser || font == InstrumentRef.jamar }
     func file(of font: String) -> URL? { Self.isBundled(font) ? nil : url(of: font) }
 
-    // The SoundFonts that were added, also those put there with the Files app.
+    // The SoundFonts that were added, also those put there with a computer.
     func added() -> [String] {
         let files = (try? FileManager.default.contentsOfDirectory(at: Self.folder, includingPropertiesForKeys: nil)) ?? []
         return files.filter { ["sf2", "sf3"].contains($0.pathExtension.lowercased()) }.map { $0.deletingPathExtension().lastPathComponent }.sorted()

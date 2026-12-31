@@ -178,28 +178,63 @@ enum Tool: String, CaseIterable {
         }
     }
 
-    // Opens whatever was tapped in Files or chosen in the app.
-    func importFile(_ url: URL) {
+    // A file that another app handed over, such as one tapped in Files. iOS puts a copy
+    // into Documents/Inbox; the app opens it, shows the result and throws the copy away.
+    func receive(_ url: URL) {
+        let inbox = url.deletingLastPathComponent().lastPathComponent == "Inbox"
+        if inbox, !FileManager.default.fileExists(atPath: url.path) { return }       // emptyInbox was faster
+        arrivals += 1
+        if importFile(url) { page = .song }
+        if inbox { try? FileManager.default.removeItem(at: url) }
+        guard let said = message else { return }
+        // An alert is lost if it appears while a sheet is closing.
+        message = nil
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) { [weak self] in self?.message = said }
+    }
+    private(set) var arrivals = 0                // sheets close when this changes
+
+    // In case iOS opened the app but did not say which file it was for.
+    func emptyInbox() {
+        let inbox = URL.documentsDirectory.appending(path: "Inbox", directoryHint: .isDirectory)
+        for name in ((try? FileManager.default.contentsOfDirectory(atPath: inbox.path)) ?? []).sorted() where !name.hasPrefix(".") { receive(inbox.appending(path: name)) }
+    }
+
+    // Goes by what is in the file, because other apps may change its name, for example to "Song.jamar.zip".
+    private static func kind(of url: URL) -> String {
+        let file = try? FileHandle(forReadingFrom: url)
+        defer { try? file?.close() }
+        let start = [UInt8]((try? file?.read(upToCount: 12)) ?? Data())
+        if start.starts(with: Array("PK".utf8)) { return "jamar" }
+        if start.starts(with: Array("MThd".utf8)) { return "mid" }
+        if start.starts(with: Array("RIFF".utf8)), start.suffix(4).elementsEqual("sfbk".utf8) { return url.pathExtension.lowercased() == "sf3" ? "sf3" : "sf2" }
+        return url.pathExtension.lowercased()
+    }
+
+    // True if it is now part of a song. If not, there is a message about it.
+    @discardableResult func importFile(_ url: URL) -> Bool {
         let access = url.startAccessingSecurityScopedResource()
         defer { if access { url.stopAccessingSecurityScopedResource() } }
         let name = url.deletingPathExtension().lastPathComponent
         do {
-            switch url.pathExtension.lowercased() {
+            let kind = Self.kind(of: url)
+            switch kind {
             case "jamar":
                 saveNow()
                 let id = try store.unpack(url, into: sounds)
                 soundsChanged()
                 show(try store.load(id), id)
             case "sf2", "sf3":
-                let font = try sounds.add(Data(contentsOf: url, options: .mappedIfSafe), name: name, type: url.pathExtension)
+                let font = try sounds.add(Data(contentsOf: url, options: .mappedIfSafe), name: name, type: kind)
                 soundsChanged()
                 message = "“\(font)” was added. You find it with the other instruments."
+                return false
             case "mid", "midi":
                 create(try MIDIFile.project(from: Data(contentsOf: url), name: name))
             default:
                 try addRecording(from: url, name: name)
             }
-        } catch { message = error.localizedDescription }
+            return true
+        } catch { message = error.localizedDescription; return false }
     }
 
     private(set) var fonts: [String] = []

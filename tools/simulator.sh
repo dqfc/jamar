@@ -29,6 +29,7 @@ phone_shots() {
   shot phone-portrait-instrument "$phone" -page song -track 4 -sheet instrument
 }
 pad_shots() {
+  shot pad-files "$pad" -page song -sheet files
   shot pad-notes "$pad" -page notes -track 4 -landscape YES
   shot pad-keys "$pad" -page song -track 0 -keys YES -landscape YES
   shot pad-mixer "$pad" -page mixer

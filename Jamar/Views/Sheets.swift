@@ -1,6 +1,5 @@
 // The song list, exporting, song settings, and the credits.
 import SwiftUI
-import UniformTypeIdentifiers
 import JamarCore
 
 enum Sheet: Identifiable, Hashable {
@@ -12,7 +11,6 @@ struct SongsView: View {
     @Environment(Studio.self) private var studio
     @Environment(\.dismiss) private var dismiss
     @State private var songs: [SongInfo] = []
-    @State private var importing = false
     @State private var deleting: SongInfo?
 
     var body: some View {
@@ -24,7 +22,10 @@ struct SongsView: View {
                     Button("Demo Song", systemImage: "sparkles") { studio.create(Templates.demo(catalog: studio.sounds.catalog)); dismiss() }
                 } label: { Label("New song", systemImage: "plus") }
                     .buttonStyle(BigButtonStyle())
-                Button { importing = true } label: { Label("Import", systemImage: "square.and.arrow.down") }.buttonStyle(BigButtonStyle(tint: Theme.go))
+                Button {
+                    // On success the song is shown; if not, the message appears here.
+                    pickFiles(many: false) { if studio.importFile($0[0]) { dismiss() } }
+                } label: { Label("Import", systemImage: "square.and.arrow.down") }.buttonStyle(BigButtonStyle(tint: Theme.go))
                 Spacer()
             }
             .padding(.horizontal, 16).padding(.bottom, 12)
@@ -34,9 +35,6 @@ struct SongsView: View {
             }
         }
         .task { studio.saveNow(); songs = studio.store.list() }
-        .fileImporter(isPresented: $importing, allowedContentTypes: [.jamar, .midi, .soundFont2, .soundFont3, .audio]) { result in
-            if case .success(let url) = result { studio.importFile(url); dismiss() }
-        }
         .confirmationDialog("Delete “\(deleting?.name ?? "")”?", isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }), titleVisibility: .visible) {
             Button("Delete Song", role: .destructive) {
                 guard let song = deleting else { return }

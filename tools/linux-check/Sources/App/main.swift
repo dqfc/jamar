@@ -152,6 +152,22 @@ func near(_ a: Double?, _ b: Double) -> Bool { a.map { abs($0 - b) < 1e-6 } ?? f
         studio.importFile(file)
         check(studio.message == nil && studio.project.tracks.map(\.name) == saved.tracks.map(\.name), "a project file is read again: \(studio.message ?? "")")
         check(studio.store.list().count == 2, "both songs are listed")
+        // As it arrives from another app: a copy in the inbox, perhaps with another name.
+        let inbox = URL.documentsDirectory.appendingPathComponent("Inbox"), arrived = inbox.appendingPathComponent("Test.jamar.zip")
+        try FileManager.default.createDirectory(at: inbox, withIntermediateDirectories: true)
+        try FileManager.default.copyItem(at: file, to: arrived)
+        let before = studio.songID, sheets = studio.arrivals
+        studio.page = .mixer
+        studio.emptyInbox()
+        check(studio.songID != before && studio.project.tracks.map(\.name) == saved.tracks.map(\.name) && studio.page == .song && studio.arrivals > sheets, "a file in the inbox is opened")
+        check(!FileManager.default.fileExists(atPath: arrived.path), "and its copy is gone")
+        let opened = studio.songID
+        studio.receive(arrived)
+        check(studio.songID == opened && studio.message == nil, "it is not opened twice")
+        studio.store.delete(before)
+        try Data("nonsense".utf8).write(to: arrived)
+        check(!studio.importFile(arrived) && studio.message != nil, "a file of no use is refused with a message")
+        try FileManager.default.removeItem(at: arrived)
         let font = Bundle.main.url(forResource: "GeneralUser-GS", withExtension: "sf2")!
         studio.message = nil
         let copy = URL.applicationSupportDirectory.appendingPathComponent("My Font.sf2")

@@ -1,6 +1,5 @@
 // Choosing sounds: the instrument plugins, and the drum loops.
 import SwiftUI
-import UniformTypeIdentifiers
 import JamarCore
 
 struct InstrumentBrowser: View {
@@ -11,7 +10,6 @@ struct InstrumentBrowser: View {
     @State private var plugins: [Plugin] = []
     @State private var open = ""
     @State private var search = ""
-    @State private var adding = false
     @State private var removing: String?
 
     private var track: Track? { studio.project.tracks.first { $0.id == id } }
@@ -24,7 +22,7 @@ struct InstrumentBrowser: View {
                 ScrollView {
                     VStack(spacing: 8) {
                         ForEach(plugins) { tile($0) }
-                        Button { adding = true } label: {
+                        Button { pickFiles(many: true) { for url in $0 { studio.importFile(url) }; if let last = studio.fonts.last { open = "sf " + last } } } label: {
                             VStack(spacing: 4) { Image(systemName: "plus").font(.system(size: 18, weight: .bold)); Text("Add SoundFont").font(.system(size: 12, weight: .semibold)).multilineTextAlignment(.center) }
                                 .foregroundStyle(Color(hex: Theme.dim)).frame(maxWidth: .infinity, minHeight: 70)
                                 .background(RoundedRectangle(cornerRadius: 10).strokeBorder(Color(hex: Theme.raised), lineWidth: 1.5)).contentShape(Rectangle())
@@ -45,9 +43,6 @@ struct InstrumentBrowser: View {
                 : font == InstrumentRef.jamar ? "synths" : font == InstrumentRef.generalUser ? "gs" : font.map { "sf " + $0 } ?? "synths"
         }
         .onChange(of: studio.fonts) { load() }
-        .fileImporter(isPresented: $adding, allowedContentTypes: [.soundFont2, .soundFont3], allowsMultipleSelection: true) { result in
-            if case .success(let urls) = result { for url in urls { studio.importFile(url) }; if let last = studio.fonts.last { open = "sf " + last } }
-        }
         .confirmationDialog("Remove “\(removing ?? "")” from Jamar?", isPresented: Binding(get: { removing != nil }, set: { if !$0 { removing = nil } }), titleVisibility: .visible) {
             Button("Remove SoundFont", role: .destructive) { if let font = removing { studio.sounds.remove(font); studio.soundsChanged() } }
         } message: { Text("Songs that use it play without its sounds until you add it again.") }
@@ -177,10 +172,4 @@ struct LoopBrowser: View {
         }
         .padding(8).background(Color(hex: Theme.panel), in: RoundedRectangle(cornerRadius: 10))
     }
-}
-
-extension UTType {
-    static let jamar = UTType(exportedAs: "io.github.dqfc.jamar.project")
-    static let soundFont2 = UTType(filenameExtension: "sf2") ?? .data
-    static let soundFont3 = UTType(filenameExtension: "sf3") ?? .data
 }

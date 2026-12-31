@@ -9,7 +9,7 @@ enum SelfCheck {
     static var active: Bool { UserDefaults.standard.string(forKey: "page") != nil }
     static var sheet: Sheet? {
         switch UserDefaults.standard.string(forKey: "sheet") {
-        case "songs": .songs
+        case "songs", "files": .songs
         case "export": .export
         case "loops": .loops
         case "settings": .settings
@@ -26,6 +26,7 @@ enum SelfCheck {
         if d.bool(forKey: "landscape"), let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene {
             scene.requestGeometryUpdate(.iOS(interfaceOrientations: .landscapeRight)) { print($0) }
         }
+        if d.string(forKey: "sheet") == "files" { DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { MainActor.assumeIsolated { pickFiles(many: false) { _ in } } } }
         guard d.bool(forKey: "check") else { return }
         studio.play()
         DispatchQueue.main.asyncAfter(deadline: .now() + 4) {
@@ -40,6 +41,12 @@ enum SelfCheck {
                 studio.importFile(URL.temporaryDirectory.appending(path: "check.jamar"))
                 report += "jamar: \(studio.message ?? "opened \(studio.project.name)")\n"
                 studio.message = nil
+                let inbox = URL.documentsDirectory.appending(path: "Inbox"), old = studio.songID
+                try FileManager.default.createDirectory(at: inbox, withIntermediateDirectories: true)
+                try FileManager.default.moveItem(at: URL.temporaryDirectory.appending(path: "check.jamar"), to: inbox.appending(path: "check.jamar"))
+                studio.emptyInbox()
+                let left = try FileManager.default.contentsOfDirectory(atPath: inbox.path).count
+                report += "inbox: \(studio.songID != old ? "opened" : "NOT opened"), \(left) files left, \(studio.message ?? "no message")\n"
                 studio.importFile(url)
                 report += "audio import: \(studio.message ?? "\(studio.track?.name ?? "-"), \(studio.clip?.audio?.seconds ?? 0) s")\n"
                 studio.undo()

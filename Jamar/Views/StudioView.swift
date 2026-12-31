@@ -33,6 +33,7 @@ struct StudioView: View {
                 .presentationDragIndicator(.hidden)
                 .preferredColorScheme(.dark)
         }
+        .onChange(of: studio.arrivals) { sheet = nil }
         .alert("Jamar", isPresented: Binding(get: { studio.message != nil && sheet == nil }, set: { if !$0 { studio.message = nil } })) {
             Button("OK") {}
         } message: { Text(studio.message ?? "") }

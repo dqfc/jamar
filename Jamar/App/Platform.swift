@@ -1,6 +1,7 @@
 // The few places that need Objective-C selectors or text drawing. tools/linux-check
 // has its own version of this file, so the rest can be checked without a Mac.
 import UIKit
+import UniformTypeIdentifiers
 
 private final class Target: NSObject {
     static var key = 0
@@ -41,3 +42,30 @@ func drawText(_ text: String, at point: CGPoint, size: CGFloat, color: UIColor, 
 }
 
 func tick(_ style: UIImpactFeedbackGenerator.FeedbackStyle = .light) { UIImpactFeedbackGenerator(style: style).impactOccurred() }
+
+// Lets the user choose files and hands over copies of them. SwiftUI's fileImporter asks for
+// the originals instead, and iOS can refuse that to a sideloaded app without a word.
+// Every file can be tapped: importFile looks into it and says if it is of no use.
+@MainActor func pickFiles(many: Bool, _ use: @escaping @MainActor ([URL]) -> Void) {
+    let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+    guard var top = scenes.flatMap(\.windows).first(where: \.isKeyWindow)?.rootViewController else { return }
+    while let next = top.presentedViewController, !next.isBeingDismissed { top = next }
+    let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.data], asCopy: true)
+    let answer = PickerAnswer(use)
+    picker.allowsMultipleSelection = many
+    picker.delegate = answer
+    objc_setAssociatedObject(picker, &PickerAnswer.key, answer, .OBJC_ASSOCIATION_RETAIN)
+    top.present(picker, animated: true)
+}
+
+@MainActor private final class PickerAnswer: NSObject, UIDocumentPickerDelegate {
+    static var key = 0
+    let use: @MainActor ([URL]) -> Void
+    init(_ use: @escaping @MainActor ([URL]) -> Void) { self.use = use }
+    func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
+        guard !urls.isEmpty else { return }
+        // The picker closes first, or a message about the file would be lost.
+        let use = use
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { MainActor.assumeIsolated { use(urls) } }
+    }
+}

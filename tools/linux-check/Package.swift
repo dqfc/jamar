@@ -9,11 +9,10 @@ let package = Package(
     dependencies: [.package(path: "../../JamarKit")],
     targets: [
         .target(name: "UIKit"),
-        .target(name: "SwiftUI", dependencies: ["UIKit", "UniformTypeIdentifiers"]),
+        .target(name: "SwiftUI", dependencies: ["UIKit"]),
         .target(name: "AVFoundation"),
-        .target(name: "UniformTypeIdentifiers"),
         // App/Model and App/Views are links to the app itself.
-        .executableTarget(name: "App", dependencies: ["UIKit", "SwiftUI", "AVFoundation", "UniformTypeIdentifiers", .product(name: "JamarCore", package: "JamarKit")],
+        .executableTarget(name: "App", dependencies: ["UIKit", "SwiftUI", "AVFoundation", .product(name: "JamarCore", package: "JamarKit")],
                           // Swift's Observation library for Linux misses a symbol that is never used.
                           linkerSettings: [.unsafeFlags(["-Xlinker", "--allow-shlib-undefined"])]),
     ],
