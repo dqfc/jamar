@@ -84,7 +84,7 @@ struct Handed {
 
 struct Sound : Handed {
     JFont *font = nullptr;
-    tsf *player = nullptr;
+    tsf *player = nullptr;              // null for a track without an instrument
     int preset = 0;
     ~Sound() override {
         { std::lock_guard<std::mutex> hold(g_fontLock); tsf_close(player); }
@@ -231,10 +231,10 @@ struct JEngine {
             case Command::Off: addEvent(0, 0, c.track, c.key, 0); break;
             case Command::AllOff:
                 heldCount = 0;
-                for (int t = 0; t < trackCount; t++) if (tracks[t].sound) tsf_note_off_all(tracks[t].sound->player);
+                for (int t = 0; t < trackCount; t++) if (tracks[t].sound && tracks[t].sound->player) tsf_note_off_all(tracks[t].sound->player);
                 break;
             case Command::Bend:
-                if (Sound *s = tracks[c.track].sound) tsf_channel_set_pitchwheel(s->player, 0, int(8192 + std::clamp(c.a, -12.0, 12.0) / 12 * 8191));
+                if (Sound *s = tracks[c.track].sound; s && s->player) tsf_channel_set_pitchwheel(s->player, 0, int(8192 + std::clamp(c.a, -12.0, 12.0) / 12 * 8191));
                 break;
             }
         }
@@ -262,7 +262,7 @@ struct JEngine {
         Track &t = tracks[index];
         std::memset(work, 0, sizeof(float) * size_t(frames) * 2);
         bool sounds = false;
-        if (Sound *s = t.sound) {
+        if (Sound *s = t.sound; s && s->player) {
             int done = 0;
             for (int i = 0; i < eventCount; i++) {
                 const Event &e = events[i];
