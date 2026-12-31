@@ -310,7 +310,10 @@ def main(folder):
         credits.append(f"- **{job['name']}**: " + ", ".join(f"[{f['name']}]({'https://freesound.org/s/%d/' % f['id']})" for f in files) + f" by {files[0]['by']}"
                        if not drums else f"- **{job['name']}**: " + ", ".join(f"[{f['name']}](https://freesound.org/s/{f['id']}/) by {f['by']}" for f in files))
     data = soundfont(instruments)
-    open(os.path.join(OUT, "Jamar Sounds.sf2"), "wb").write(data)
+    # Swapped in whole: an engine that has the old file mapped keeps the old file.
+    target = os.path.join(OUT, "Jamar Sounds.sf2")
+    open(target + ".new", "wb").write(data)
+    os.replace(target + ".new", target)
     json.dump({"font": "Jamar Sounds", "sounds": listed}, open(os.path.join(OUT, "jamar-sounds.json"), "w"), indent=1)
     os.makedirs(os.path.join(ROOT, "docs"), exist_ok=True)
     open(os.path.join(ROOT, "docs", "SOUND_CREDITS.md"), "w").write("\n".join(credits) + "\n")
